@@ -32,6 +32,10 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-surface: var(--surface);
+  /* Brand accent: navy in light mode, gold in dark mode (primary and ring follow it) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -50,8 +54,10 @@
   --card-foreground: oklch(0.21 0.03 272);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.03 272);
-  --primary: oklch(0.37 0.14 273);
-  --primary-foreground: oklch(0.985 0 0);
+  --brand: oklch(0.37 0.14 273);
+  --brand-foreground: oklch(0.985 0 0);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
   --secondary: oklch(0.955 0.01 272);
   --secondary-foreground: oklch(0.3 0.08 273);
   --muted: oklch(0.955 0.006 270);
@@ -61,7 +67,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.905 0.01 270);
   --input: oklch(0.88 0.012 270);
-  --ring: oklch(0.52 0.16 273);
+  --ring: var(--brand);
+  --success: oklch(0.52 0.14 150);
   --gold: oklch(0.5 0.09 62);
   --gold-soft: oklch(0.74 0.1 72);
   --radius: 0.75rem;
@@ -75,8 +82,10 @@
   --card-foreground: oklch(0.955 0.005 270);
   --popover: oklch(0.215 0.022 272);
   --popover-foreground: oklch(0.955 0.005 270);
-  --primary: oklch(0.8 0.09 276);
-  --primary-foreground: oklch(0.19 0.04 273);
+  --brand: var(--gold);
+  --brand-foreground: oklch(0.19 0.04 273);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
   --secondary: oklch(0.27 0.025 272);
   --secondary-foreground: oklch(0.95 0.005 270);
   --muted: oklch(0.26 0.02 272);
@@ -86,7 +95,8 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 11%);
   --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.72 0.12 276);
+  --ring: var(--brand);
+  --success: oklch(0.75 0.15 150);
   --gold: oklch(0.82 0.1 76);
   --gold-soft: oklch(0.72 0.1 72);
 }

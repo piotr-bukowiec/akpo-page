@@ -36,7 +36,7 @@ export async function Footer() {
           <ul className="space-y-2 text-sm">
             {sections.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-muted-foreground transition-colors hover:text-foreground">
+                <a href={`#${id}`} className="rounded-sm text-muted-foreground transition-colors hover:text-foreground">
                   {t(`nav.${id}`)}
                 </a>
               </li>

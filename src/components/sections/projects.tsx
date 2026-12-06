@@ -9,6 +9,7 @@ export function Projects() {
   const t = useTranslations("projectsSection");
   const tp = useTranslations("projects");
   const tc = useTranslations("common");
+  const tl = useTranslations("common.lightbox");
 
   // Texts are resolved on the server; the client gallery only receives strings.
   const slides: GallerySlide[] = projects.flatMap((project) =>
@@ -18,7 +19,7 @@ export function Projects() {
       alt: tp(image.altKey),
       title: tp(project.titleKey),
       description: project.descriptionKey ? tp(project.descriptionKey) : undefined,
-      counter: t("counter", { current: i + 1, total: project.images.length }),
+      counter: tl("counter", { current: i + 1, total: project.images.length }),
     })),
   );
 
@@ -29,10 +30,10 @@ export function Projects() {
         slides={slides}
         labels={{
           region: t("title"),
-          previous: t("previous"),
-          next: t("next"),
+          previous: tl("previous"),
+          next: tl("next"),
           close: tc("close"),
-          enlarge: slides.map((s) => t("enlarge", { alt: s.alt })),
+          enlarge: slides.map((s) => tl("enlarge", { alt: s.alt })),
         }}
       />
     </Section>

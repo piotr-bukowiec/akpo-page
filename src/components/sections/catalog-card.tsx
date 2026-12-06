@@ -18,26 +18,27 @@ type CatalogCardProps = {
 
 export function CatalogCard(props: CatalogCardProps) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border bg-card sm:flex-row sm:items-center">
+    // Mobile: compact horizontal card (thumbnail left, text and button right); sm+: large cover
+    <article className="flex items-start gap-4 overflow-hidden rounded-xl border bg-card p-3 sm:items-center sm:gap-0 sm:p-0">
       {/* Keep the cover's own landscape ratio so its printed title is never cropped */}
-      <div className="relative aspect-[1.41] shrink-0 overflow-hidden sm:m-5 sm:mr-0 sm:w-56 sm:rounded-lg sm:shadow-md xl:w-64">
+      <div className="relative aspect-[1.41] w-28 shrink-0 overflow-hidden rounded-md shadow-sm sm:m-5 sm:mr-0 sm:w-56 sm:rounded-lg sm:shadow-md xl:w-64">
         <AppImage
           src={props.cover}
           alt={props.coverAlt}
           fill
-          sizes="(min-width: 1280px) 256px, (min-width: 640px) 224px, 100vw"
+          sizes="(min-width: 1280px) 256px, (min-width: 640px) 224px, 112px"
           className="object-cover"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold">{props.title}</h3>
-        <p className="mt-2 text-sm text-pretty text-muted-foreground">{props.description}</p>
-        <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-          <FileTextIcon aria-hidden className="size-4 text-gold" />
+      <div className="flex min-w-0 flex-1 flex-col sm:p-6">
+        <h3 className="text-base font-bold sm:text-xl">{props.title}</h3>
+        <p className="mt-2 hidden text-sm text-pretty text-muted-foreground sm:block">{props.description}</p>
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground sm:mt-4 sm:gap-2 sm:text-sm">
+          <FileTextIcon aria-hidden className="size-3.5 shrink-0 text-gold sm:size-4" />
           <span>{props.fileInfo}</span>
         </p>
-        <p className="mt-1 text-sm text-muted-foreground">{props.languages}</p>
-        <Button asChild className="mt-6 self-start">
+        <p className="mt-0.5 text-xs text-muted-foreground sm:mt-1 sm:text-sm">{props.languages}</p>
+        <Button asChild className="mt-3 self-start sm:mt-6">
           <a href={props.href} download aria-label={props.downloadLabel}>
             <DownloadIcon aria-hidden />
             {props.downloadText}

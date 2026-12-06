@@ -11,10 +11,10 @@ export function Offer() {
   const t = useTranslations("offer");
 
   const cta = (
-    <div className="flex h-full flex-col justify-center rounded-xl bg-primary p-8 text-primary-foreground">
+    <div className="flex h-full flex-col justify-center rounded-xl border-2 border-primary/30 bg-card p-8">
       <h3 className="text-2xl font-bold">{t("ctaTitle")}</h3>
-      <p className="mt-3 text-pretty opacity-90">{t("ctaText")}</p>
-      <Button asChild variant="secondary" size="lg" className="mt-6 h-11 self-start">
+      <p className="mt-3 text-pretty text-muted-foreground">{t("ctaText")}</p>
+      <Button asChild size="lg" className="mt-6 h-11 self-start px-4">
         <a href="#contact">
           {t("ctaButton")}
           <ArrowRightIcon aria-hidden />

@@ -5,8 +5,8 @@ services:
       context: .
       args:
         SITE_URL: ${SITE_URL:-http://localhost:3000}
-    image: akpo-site:latest
-    container_name: akpo-site
+    image: akpo-page:latest
+    container_name: akpo-page
     restart: unless-stopped
     environment:
       DOMAIN_LOCALE_MAP: ${DOMAIN_LOCALE_MAP:-}

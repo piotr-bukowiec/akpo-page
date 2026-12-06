@@ -22,7 +22,19 @@
     "carouselPrevious": "Vorherige Folie",
     "carouselNext": "Nächste Folie",
     "slideLabel": "{index} von {total}",
-    "goToSlide": "Zu Folie {index}"
+    "goToSlide": "Zu Folie {index}",
+    "lightbox": {
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "enlarge": "Foto vergrößern: {alt}",
+      "counter": "Foto {current} von {total}"
+    },
+    "copy": {
+      "tooltip": "Kopieren",
+      "label": "Kopieren: {value}",
+      "done": "Kopiert",
+      "announce": "Kopiert: {value}"
+    }
   },
   "languages": {
     "pl": "Polski",
@@ -233,11 +245,7 @@
   "projectsSection": {
     "eyebrow": "Referenzen",
     "title": "Unsere Referenzen",
-    "description": "Eine Auswahl von Objekten, an denen wir mitgewirkt haben. Klicken Sie auf ein Foto, um es zu vergrößern.",
-    "previous": "Vorheriges Foto",
-    "next": "Nächstes Foto",
-    "enlarge": "Foto vergrößern: {alt}",
-    "counter": "Foto {current} von {total}"
+    "description": "Eine Auswahl von Objekten, an denen wir mitgewirkt haben. Klicken Sie auf ein Foto, um es zu vergrößern."
   },
   "projects": {
     "project1": {

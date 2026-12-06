@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AppImage } from "@/components/shared/app-image";
 import type { Service } from "@/data/services";
+import { linkClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 export function ServiceCard({ service, featured = false }: { service: Service; featured?: boolean }) {
@@ -48,10 +49,7 @@ export function ServiceCard({ service, featured = false }: { service: Service; f
             ))}
           </ul>
           {service.catalog && (
-            <a
-              href="#catalogs"
-              className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary underline-offset-4 hover:underline"
-            >
+            <a href="#catalogs" className={cn(linkClass, "mt-6 inline-flex items-center gap-1.5 self-start text-sm")}>
               {t("catalogLink")}
               <ArrowRightIcon aria-hidden className="size-4" />
             </a>

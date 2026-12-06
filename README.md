@@ -47,8 +47,8 @@ Compose reads `.env`: `SITE_URL` is passed as a build arg, `DOMAIN_LOCALE_MAP` a
 Without compose:
 
 ```bash
-docker build -t akpo-site --build-arg SITE_URL=https://example.com .
-docker run -p 127.0.0.1:3000:3000 -e DOMAIN_LOCALE_MAP="example.pl=pl,example.fr=fr" akpo-site
+docker build -t akpo-page --build-arg SITE_URL=https://example.com .
+docker run -p 127.0.0.1:3000:3000 -e DOMAIN_LOCALE_MAP="example.pl=pl,example.fr=fr" akpo-page
 ```
 
 The image is a multi-stage build on `oven/bun` (deps → build → slim runtime that contains only the Next.js standalone output and runs as the non-root `bun` user).

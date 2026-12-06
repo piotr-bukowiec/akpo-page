@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { isLocale, locales } from "@/i18n/routing";
 import { inter, montserrat } from "@/lib/fonts";
 import { buildMetadata } from "@/lib/metadata";
@@ -31,17 +32,19 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <NextIntlClientProvider>
-            <a
-              href="#main"
-              className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-            >
-              {t("skipToContent")}
-            </a>
-            <Navbar />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <Footer />
+            <TooltipProvider delayDuration={300}>
+              <a
+                href="#main"
+                className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+              >
+                {t("skipToContent")}
+              </a>
+              <Navbar />
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </TooltipProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -22,7 +22,19 @@
     "carouselPrevious": "Diapositive précédente",
     "carouselNext": "Diapositive suivante",
     "slideLabel": "{index} sur {total}",
-    "goToSlide": "Aller à la diapositive {index}"
+    "goToSlide": "Aller à la diapositive {index}",
+    "lightbox": {
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "enlarge": "Agrandir la photo : {alt}",
+      "counter": "Photo {current} sur {total}"
+    },
+    "copy": {
+      "tooltip": "Copier",
+      "label": "Copier : {value}",
+      "done": "Copié",
+      "announce": "Copié : {value}"
+    }
   },
   "languages": {
     "pl": "Polski",
@@ -233,11 +245,7 @@
   "projectsSection": {
     "eyebrow": "Réalisations",
     "title": "Nos réalisations",
-    "description": "Une sélection de chantiers auxquels nous avons participé. Cliquez sur une photo pour l’agrandir.",
-    "previous": "Photo précédente",
-    "next": "Photo suivante",
-    "enlarge": "Agrandir la photo : {alt}",
-    "counter": "Photo {current} sur {total}"
+    "description": "Une sélection de chantiers auxquels nous avons participé. Cliquez sur une photo pour l’agrandir."
   },
   "projects": {
     "project1": {

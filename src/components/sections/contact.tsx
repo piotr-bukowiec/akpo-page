@@ -13,11 +13,14 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { CopyButton } from "@/components/shared/copy-button";
 import { Flag } from "@/components/shared/flag";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { SocialLinks } from "@/components/shared/social-links";
 import { company, contactsForLocale, telHref, type ContactGroup } from "@/config/company";
+import { linkClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { ContactCard } from "./contact-card";
 
 const icons: Record<ContactGroup["id"], LucideIcon> = {
@@ -30,42 +33,42 @@ const icons: Record<ContactGroup["id"], LucideIcon> = {
   accounting: CalculatorIcon,
 };
 
+/** One contact row: padding (not margin) between rows, so neighbouring hover areas touch but never overlap. */
+const rowClass = "group/copy flex items-center gap-1 py-[3px]";
+
 function ContactDetails({ group }: { group: ContactGroup }) {
   const t = useTranslations();
   return (
     <div className="space-y-3 text-sm">
       {group.phones.length > 0 && (
-        <ul aria-label={t("contact.phones")} className="space-y-1.5">
+        <ul aria-label={t("contact.phones")}>
           {group.phones.map((phone) => {
             const Icon = phone.kind === "mobile" ? SmartphoneIcon : PhoneIcon;
+            const ext = phone.ext ? t("common.ext", { ext: phone.ext }) : undefined;
             return (
-              <li key={`${phone.e164}-${phone.ext ?? ""}`}>
-                <a
-                  href={telHref(phone)}
-                  className="inline-flex items-center gap-2 font-medium tabular-nums hover:text-primary hover:underline"
-                >
+              <li key={`${phone.e164}-${phone.ext ?? ""}`} className={rowClass}>
+                <a href={telHref(phone)} className={cn(linkClass, "inline-flex items-center gap-2 tabular-nums")}>
                   <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                   <span>
                     {phone.display}
-                    {phone.ext && <span className="text-muted-foreground"> {t("common.ext", { ext: phone.ext })}</span>}
+                    {ext && <span className="text-muted-foreground"> {ext}</span>}
                   </span>
                 </a>
+                <CopyButton value={ext ? `${phone.display} ${ext}` : phone.display} className="-my-1" />
               </li>
             );
           })}
         </ul>
       )}
       {group.emails.length > 0 && (
-        <ul aria-label={t("contact.emails")} className="space-y-1.5">
+        <ul aria-label={t("contact.emails")}>
           {group.emails.map((email) => (
-            <li key={email}>
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 font-medium break-all text-primary hover:underline"
-              >
+            <li key={email} className={rowClass}>
+              <a href={`mailto:${email}`} className={cn(linkClass, "inline-flex min-w-0 items-center gap-2 break-all")}>
                 <MailIcon aria-hidden className="size-4 shrink-0" />
                 {email}
               </a>
+              <CopyButton value={email} className="-my-1" />
             </li>
           ))}
         </ul>
@@ -127,11 +130,15 @@ export function Contact() {
         ))}
         <li>
           <ContactCard icon={MapPinIcon} title={t("contact.address.title")}>
-            <address className="text-sm not-italic">
+            <address className="group/copy text-sm not-italic">
               <p className="font-medium">{company.legalName}</p>
               <p>{address.street}</p>
-              <p>
+              <p className="flex items-center gap-1">
                 {address.postalCode} {address.city}
+                <CopyButton
+                  value={[company.legalName, address.street, `${address.postalCode} ${address.city}`].join("\n")}
+                  className="-my-1"
+                />
               </p>
             </address>
             <a
@@ -139,7 +146,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("contact.address.openMapLabel", { newTab: t("common.opensInNewTab") })}
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              className={cn(linkClass, "mt-3 inline-flex items-center gap-2 text-sm")}
             >
               <MapPinIcon aria-hidden className="size-4" />
               {t("contact.address.openMap")}

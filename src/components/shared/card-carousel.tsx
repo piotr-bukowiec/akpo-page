@@ -155,7 +155,7 @@ function CarouselDots() {
         >
           <span
             aria-hidden
-            className="h-2 w-2 rounded-full bg-foreground/25 transition-[width,background-color] duration-300 group-aria-[current]/dot:w-4 group-aria-[current]/dot:bg-primary motion-reduce:transition-none dark:group-aria-[current]/dot:bg-gold"
+            className="h-2 w-2 rounded-full bg-foreground/25 transition-[width,background-color] duration-300 group-aria-[current]/dot:w-4 group-aria-[current]/dot:bg-primary motion-reduce:transition-none"
           />
         </button>
       ))}
@@ -175,11 +175,13 @@ export const roundControlClass =
   "size-9 rounded-full bg-background/90 shadow-md backdrop-blur hover:bg-background dark:bg-background/85 dark:hover:bg-background";
 
 /**
- * Rounded clipping frame for slide content. While a slide is transformed (tween/drag), Safari
- * composites it separately and can drop the border-radius clip of overflow:hidden, so corners flash
- * square. isolation + its own compositing layer (translateZ) keeps the clip applied to the frame.
+ * Rounded clipping frame for slide content. While a slide or its image is transformed (tween, drag,
+ * hover zoom), Chromium and Safari composite it on its own layer, and the border-radius clip of
+ * overflow:hidden alone is not applied to that layer, so corners flash square. clip-path clips the
+ * frame's whole painted output (composited layers included) with the same radius; isolation keeps
+ * the stacking contained. Keep the clip-path radius equal to the frame's rounded-* class.
  */
-export const slideFrameClass = "isolate overflow-hidden rounded-xl [transform:translateZ(0)]";
+export const slideFrameClass = "isolate overflow-hidden rounded-xl [clip-path:inset(0_round_var(--radius-xl))]";
 
 const variants = {
   /** Text cards (offer): content decides the height, all slides stretch to the tallest. */

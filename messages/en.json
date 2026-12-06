@@ -22,7 +22,19 @@
     "carouselPrevious": "Previous slide",
     "carouselNext": "Next slide",
     "slideLabel": "{index} of {total}",
-    "goToSlide": "Go to slide {index}"
+    "goToSlide": "Go to slide {index}",
+    "lightbox": {
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "enlarge": "Enlarge photo: {alt}",
+      "counter": "Photo {current} of {total}"
+    },
+    "copy": {
+      "tooltip": "Copy",
+      "label": "Copy: {value}",
+      "done": "Copied",
+      "announce": "Copied: {value}"
+    }
   },
   "languages": {
     "pl": "Polski",
@@ -233,11 +245,7 @@
   "projectsSection": {
     "eyebrow": "Projects",
     "title": "Our projects",
-    "description": "A selection of buildings we have worked on. Click a photo to enlarge it.",
-    "previous": "Previous photo",
-    "next": "Next photo",
-    "enlarge": "Enlarge photo: {alt}",
-    "counter": "Photo {current} of {total}"
+    "description": "A selection of buildings we have worked on. Click a photo to enlarge it."
   },
   "projects": {
     "project1": {

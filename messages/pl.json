@@ -22,7 +22,19 @@
     "carouselPrevious": "Poprzedni slajd",
     "carouselNext": "Następny slajd",
     "slideLabel": "{index} z {total}",
-    "goToSlide": "Przejdź do slajdu {index}"
+    "goToSlide": "Przejdź do slajdu {index}",
+    "lightbox": {
+      "previous": "Poprzednie zdjęcie",
+      "next": "Następne zdjęcie",
+      "enlarge": "Powiększ zdjęcie: {alt}",
+      "counter": "Zdjęcie {current} z {total}"
+    },
+    "copy": {
+      "tooltip": "Kopiuj",
+      "label": "Kopiuj: {value}",
+      "done": "Skopiowano",
+      "announce": "Skopiowano: {value}"
+    }
   },
   "languages": {
     "pl": "Polski",
@@ -233,11 +245,7 @@
   "projectsSection": {
     "eyebrow": "Realizacje",
     "title": "Nasze realizacje",
-    "description": "Wybrane obiekty, przy których pracowaliśmy. Kliknij zdjęcie, aby je powiększyć.",
-    "previous": "Poprzednie zdjęcie",
-    "next": "Następne zdjęcie",
-    "enlarge": "Powiększ zdjęcie: {alt}",
-    "counter": "Zdjęcie {current} z {total}"
+    "description": "Wybrane obiekty, przy których pracowaliśmy. Kliknij zdjęcie, aby je powiększyć."
   },
   "projects": {
     "project1": {

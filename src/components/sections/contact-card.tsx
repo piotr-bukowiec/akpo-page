@@ -39,8 +39,10 @@ export function ContactCard({
           aria-hidden
           style={{ backgroundImage: `url(/flags/${country}.svg)` }}
           className={cn(
-            // Flag fades in from the bottom; the mask keeps the top (title, text) clean.
-            "pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_top,black_0%,rgb(0_0_0/0.4)_45%,transparent_90%)] bg-cover bg-center opacity-0",
+            // Flag colours as a soft gradient rising from the bottom across the whole card: the flag is
+            // stretched to the card and blurred (no hard stripe edge, e.g. Poland's white/red split
+            // mid-card), scaled up so the blurred edges stay outside, and faded out towards the top.
+            "pointer-events-none absolute inset-0 -z-10 scale-125 [mask-image:linear-gradient(to_top,black,transparent)] bg-size-[100%_100%] opacity-0 blur-2xl",
             "translate-y-3 transition-[opacity,translate] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
             "group-focus-within:translate-y-0 group-focus-within:opacity-[0.16] can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-[0.16] dark:can-hover:group-hover:opacity-[0.15]",
             // Touch devices have no hover: show it subtly on the highlighted tile only.
@@ -57,7 +59,8 @@ export function ContactCard({
         >
           <Icon aria-hidden className="size-5" />
         </span>
-        {highlighted && highlightLabel && <Badge>{highlightLabel}</Badge>}
+        {/* h-auto: the default h-5 is 2px shorter than border + padding + line, so overflow-hidden clipped the text */}
+        {highlighted && highlightLabel && <Badge className="h-auto">{highlightLabel}</Badge>}
       </div>
       <h3 className="text-lg font-bold">{title}</h3>
       {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
