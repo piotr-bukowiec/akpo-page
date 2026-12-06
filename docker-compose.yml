@@ -1,0 +1,27 @@
+# Variables are read from .env next to this file (see .env.example).
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+    image: akpo-site:latest
+    container_name: akpo-site
+    restart: unless-stopped
+    environment:
+      DOMAIN_LOCALE_MAP: ${DOMAIN_LOCALE_MAP:-}
+    ports:
+      # Bound to localhost only – not reachable from other machines.
+      - "127.0.0.1:${PORT:-3000}:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "fetch('http://127.0.0.1:3000/pl').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

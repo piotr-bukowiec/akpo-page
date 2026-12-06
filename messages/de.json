@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "title": "AKPO – Aluminiumfenster und -türen, Fassaden und Glaskonstruktionen",
+    "description": "Hersteller von Aluminiumelementen seit 2004: Fenster-, Tür- und Schiebesysteme, Brandschutzelemente EI30–EI120, Vorhangfassaden, vorgehängte hinterlüftete Fassaden, Ganzglaskonstruktionen, Sonnenschutz und CNC-Bearbeitung.",
+    "ogImageAlt": "Modernes Gebäude mit verglaster Fassade von AKPO"
+  },
+  "common": {
+    "skipToContent": "Zum Inhalt springen",
+    "close": "Schließen",
+    "openMenu": "Menü öffnen",
+    "menu": "Menü",
+    "mainNavigation": "Hauptnavigation",
+    "toggleTheme": "Farbschema wechseln",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "changeLanguage": "Sprache wechseln (aktuell: {language})",
+    "ext": "Durchwahl {ext}",
+    "opensInNewTab": "öffnet in einem neuen Tab",
+    "logoAlt": "AKPO Konstrukcje Aluminiowe",
+    "homeLink": "AKPO – zum Seitenanfang"
+  },
+  "languages": {
+    "pl": "Polski",
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "about": "Über uns",
+    "offer": "Leistungen",
+    "cnc": "CNC-Bearbeitung",
+    "projects": "Referenzen",
+    "catalogs": "Kataloge",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Aluminiumkonstruktionen seit 2004",
+    "title": "Präzision in Aluminium und Glas – für moderne Architektur",
+    "subtitle": "Wir fertigen und montieren Aluminiumfenster und -türen, Fassaden, Ganzglaskonstruktionen und Brandschutzlösungen für Unternehmen, Bauherren und Privatkunden in Polen und im Ausland.",
+    "ctaOffer": "Unsere Leistungen",
+    "ctaContact": "Kontakt aufnehmen",
+    "imageAlt": "Modernes Gebäude mit schwarzer Fassade und vollverglastem Giebel – ein Projekt von AKPO",
+    "highlightsLabel": "Unsere Stärken",
+    "highlights": {
+      "experience": "Über 20 Jahre Erfahrung",
+      "production": "Eigene Fertigung",
+      "machinery": "Moderner Maschinenpark",
+      "installation": "Transport und Montage",
+      "custom": "Individuelle Lösungen"
+    }
+  },
+  "about": {
+    "eyebrow": "Über uns",
+    "title": "Erfahrung, eigene Fertigung und persönliche Betreuung",
+    "lead": "Seit 2004 sind wir am Markt tätig und betreuen Unternehmen und Privatkunden umfassend bei der Fertigung und Montage von Aluminiumelementen, vorgehängten hinterlüfteten Fassaden, Vorhangfassaden und Ganzglaskonstruktionen.",
+    "body1": "Dank einer durchdachten Fertigungsorganisation kontrollieren wir die Qualität in jeder Phase – von der Prüfung der Materialien und Rohstoffe bis zur Endkontrolle des fertigen Produkts. Ein moderner Maschinenpark und ein erfahrenes Team ermöglichen uns Sonderlösungen und eine reibungslose Projektabwicklung.",
+    "body2": "Jeden Auftrag behandeln wir individuell. Mit unserer technischen Beratung optimieren wir die gewählten Lösungen hinsichtlich Kosten und Gestaltung. Unsere Projekte werden von Kunden in Polen und im Ausland geschätzt, wo wir viele langjährige Abnehmer haben.",
+    "partnersTitle": "Unsere Partner",
+    "partnersDescription": "Wir arbeiten mit Systemen und Materialien führender polnischer und europäischer Hersteller.",
+    "partnerLink": "{name} – Website des Herstellers ({newTab})",
+    "partnerLogoAlt": "Logo von {name}",
+    "imageAlt": "Haus im Bergstil mit großen Verglasungen und Glasgeländern – ein Projekt von AKPO"
+  },
+  "offer": {
+    "eyebrow": "Leistungen",
+    "title": "Komplettlösungen aus Aluminium und Glas",
+    "description": "Von Beratung und Aufmaß über die Fertigung im eigenen Werk bis zu Transport und Montage.",
+    "catalogLink": "Zum Katalog",
+    "ctaTitle": "Sie brauchen eine Sonderlösung?",
+    "ctaText": "Wir planen und fertigen auch individuelle Konstruktionen. Erzählen Sie uns von Ihrem Projekt – wir beraten Sie und erstellen ein Angebot.",
+    "ctaButton": "Angebot anfragen",
+    "items": {
+      "aluminium": {
+        "title": "Aluminiumelemente",
+        "description": "System- und Sonderkonstruktionen aus Aluminium und Glas auf Profilen führender Hersteller.",
+        "imageAlt": "Großflächig verglaste Hausfassade mit Aluminiumfensterrahmen",
+        "features": {
+          "windowsDoors": "Fenster- und Türsysteme",
+          "sliding": "Schiebesysteme",
+          "fireRated": "Brandschutzelemente EI30, EI60, EI120",
+          "facades": "Fassaden und Vorhangfassaden",
+          "winterGardens": "Wintergärten und Pergolen",
+          "additional": "Glasvordächer, Wandlamellen, Sonnenblenden"
+        }
+      },
+      "facades": {
+        "title": "Hinterlüftete Fassaden",
+        "description": "Wir errichten vorgehängte hinterlüftete Fassaden und fertigen die Bekleidungen in unserer eigenen Werkstatt vor.",
+        "imageAlt": "Gebäudeausschnitt mit hinterlüfteter Fassade aus großformatigen Platten",
+        "features": {
+          "composite": "Aluminium-Verbundplatten",
+          "hpl": "HPL-Platten",
+          "fibreCement": "Faserzementplatten",
+          "rockpanel": "Rockpanel-Platten",
+          "fabrication": "Verarbeitung und Vorfertigung von Alucobond-Platten"
+        }
+      },
+      "glass": {
+        "title": "Ganzglaskonstruktionen",
+        "description": "Leichte, moderne Konstruktionen aus Einscheibensicherheitsglas, die Räume für Tageslicht öffnen.",
+        "imageAlt": "Gebäude mit Glasbrüstung und vollverglastem Erdgeschoss",
+        "features": {
+          "structures": "Konstruktionen aus ESG",
+          "balustrades": "Glasgeländer",
+          "canopies": "Glasvordächer"
+        }
+      },
+      "shading": {
+        "title": "Sonnenschutz",
+        "description": "Schützt vor Überhitzung und Einblicken und verleiht der Fassade einen modernen Charakter.",
+        "imageAlt": "Aluminium-Raffstores an einer verglasten Fassade",
+        "features": {
+          "rollerShutters": "Unterputz-Rollläden SPE, Aufsatzrollläden SKB Styroterm und Vorbaurollläden",
+          "blinds": "Raffstores mit verstellbaren Lamellen",
+          "screens": "Screens (textiler Sonnenschutz)",
+          "insectScreen": "Optional mit integriertem Insektenschutz"
+        }
+      },
+      "gates": {
+        "title": "Garagen- und Industrietore",
+        "description": "Tore für Einfamilienhäuser, Sammelgaragen und Industriegebäude.",
+        "imageAlt": "Anthrazitfarbenes Sektionaltor an einem modernen Haus",
+        "features": {
+          "sectional": "Sektionaltore UniPro und UniTherm",
+          "upAndOver": "Schwingtore",
+          "sideHinged": "Flügeltore",
+          "industrial": "Industrietore",
+          "roller": "Rolltore"
+        }
+      },
+      "insectScreens": {
+        "title": "Insektenschutz",
+        "description": "Wirksamer Schutz vor Insekten, ohne auf frische Luft und Aussicht zu verzichten.",
+        "imageAlt": "Große Schiebefenster zur Terrasse in einem Wohnzimmer",
+        "features": {
+          "windows": "Insektenschutz für Fenster",
+          "integrated": "In Rollläden und Screens integrierter Insektenschutz"
+        }
+      },
+      "doors": {
+        "title": "Türen",
+        "description": "Aluminiumtüren in zahlreichen Designs – alle Details finden Sie in unserem Katalog.",
+        "imageAlt": "Moderne Haustür mit senkrechter Stoßgriffstange",
+        "features": {
+          "classic": "Klassische Türen",
+          "standard": "Standardtüren",
+          "panels": "Türfüllungen"
+        }
+      }
+    }
+  },
+  "cnc": {
+    "eyebrow": "CNC-Bearbeitung",
+    "title": "Metall- und Aluminiumbearbeitung nach Maß",
+    "lead": "Wir bieten das Runden von Aluminiumprofilen und Blechen, CNC-Kanten, Laserschneiden, Fräsen und Pulverbeschichten. Wir fertigen Einzelteile ebenso wie Großserien für Bauwesen, Industrie und Aluminiumbauer – präzise und reproduzierbar nach den Unterlagen des Kunden.",
+    "capabilities": {
+      "rolling": {
+        "title": "Runden von Profilen und Blechen",
+        "description": "Wir runden Aluminiumprofile sowie Stahl-, Aluminium- und verzinkte Bleche auf den gewünschten Radius und die gewünschte Form."
+      },
+      "bending": {
+        "title": "CNC-Kanten",
+        "description": "Auf CNC-Abkantpressen fertigen wir Kantteile nach Maß, Fassadenkassetten, Verkleidungen, Blenden und Fensterbänke."
+      },
+      "laser": {
+        "title": "Laserschneiden",
+        "description": "Wir schneiden komplexe, maßgenaue Teile aus Aluminium, Stahl und verzinktem Blech in verschiedenen Stärken."
+      },
+      "finishing": {
+        "title": "Fräsen und Pulverbeschichten",
+        "description": "Ergänzt wird unser Angebot durch CNC-Fräsen, Kugelstrahlen, Sandstrahlen und Pulverbeschichtung in allen RAL-Farben."
+      }
+    },
+    "applicationsTitle": "Typische Einsatzbereiche",
+    "applications": {
+      "facades": "Aluminiumfassaden",
+      "glass": "Ganzglaskonstruktionen",
+      "ventilated": "hinterlüftete Fassaden",
+      "windows": "Fenster- und Türsysteme",
+      "architectural": "architektonische Einbauten",
+      "steel": "Stahlkonstruktionen",
+      "special": "Unterkonstruktionen und Sonderteile"
+    },
+    "quote": {
+      "title": "Angebot anfordern",
+      "intro": "Für ein Angebot senden Sie uns bitte:",
+      "items": {
+        "documentation": "technische Unterlagen",
+        "drawing": "eine Zeichnung oder Skizze",
+        "material": "Angaben zum Material",
+        "quantity": "die gewünschte Stückzahl"
+      },
+      "formats": "Akzeptierte Dateiformate: {formats}"
+    },
+    "images": {
+      "cnc1": "Polierte Säulenverkleidungen aus Aluminium am Gebäudeeingang",
+      "cnc2": "Gerundete Aluminiumbleche",
+      "cnc3": "Säulen aus gerundetem Blech vor einer Glasfassade",
+      "cnc4": "Durchbrochene Platte mit lasergeschnittenem Muster",
+      "cnc5": "Dekorative Paneele mit ausgeschnittenen Mustern an einer Wand",
+      "cnc6": "Durchbrochener Fassadenschirm in Cortenstahl-Optik"
+    }
+  },
+  "process": {
+    "eyebrow": "Unsere Arbeitsweise",
+    "title": "Vom Entwurf bis zur Fertigstellung",
+    "description": "Ein Partner für Ihr gesamtes Projekt – vom ersten Gespräch bis zur Montage.",
+    "steps": {
+      "advice": {
+        "title": "Beratung",
+        "description": "Wir klären Ihre Anforderungen, empfehlen die passenden Lösungen und erstellen kostenlos Aufmaß und Angebot."
+      },
+      "production": {
+        "title": "Fertigung",
+        "description": "Fertigung im eigenen Werk mit Qualitätskontrolle in jeder Phase."
+      },
+      "transport": {
+        "title": "Transport",
+        "description": "Sichere Lieferung der Konstruktionen zu Ihrer Baustelle."
+      },
+      "installation": {
+        "title": "Montage",
+        "description": "Fachgerechte Montage inklusive Ausbau und Entsorgung alter Fenster, Türen und Fensterbänke."
+      }
+    }
+  },
+  "projectsSection": {
+    "eyebrow": "Referenzen",
+    "title": "Unsere Referenzen",
+    "description": "Eine Auswahl von Objekten, an denen wir mitgewirkt haben. Klicken Sie auf ein Foto, um es zu vergrößern.",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "enlarge": "Foto vergrößern: {alt}",
+    "counter": "Foto {current} von {total}"
+  },
+  "projects": {
+    "project1": {
+      "title": "Referenz 1",
+      "alt1": "Verglaster Giebel eines Gebäudes mit dunkler Fassade und holzverkleidetem Dachüberstand",
+      "alt2": "Gebäudeecke mit schwarzer Verkleidung und verglastem Giebel",
+      "alt3": "Schwarzes Gebäude mit großem verglastem Giebel und Parkplatz vor dem Eingang"
+    },
+    "project2": {
+      "title": "Referenz 2",
+      "alt1": "Krankenhausfassade mit Fensterbändern vor blauem Himmel",
+      "alt2": "Fensterbänder an der hellen Fassade eines Krankenhauses",
+      "alt3": "Schriftzug „Szpital“ (Krankenhaus) an einer Fassade mit Aluminiumfensterreihen"
+    },
+    "project3": {
+      "title": "Referenz 3",
+      "alt1": "Große Glasschiebewand, in der sich verschneite Berghäuser spiegeln",
+      "alt2": "Haus im Bergstil mit Metalldach und Glasgeländern",
+      "alt3": "Verglaster Giebel und Glasgeländer eines Hauses im Bergstil"
+    },
+    "project4": {
+      "title": "Referenz 4",
+      "alt1": "Hinterlüftete Fassade aus hellen Platten mit Fensterband",
+      "alt2": "Helle Fassadenplatten und Fenster unter einem Holzdachüberstand",
+      "alt3": "Haus mit heller hinterlüfteter Fassade und verglaster Gaube"
+    },
+    "project5": {
+      "title": "Referenz 5",
+      "alt1": "Mehrfamilienhaus mit kupferfarbenen und schwarzen Verbundplatten",
+      "alt2": "Fassade mit Kupferplatten und Glasgeländern aus der Froschperspektive",
+      "alt3": "Gebäudeecke mit Kupferverkleidung und verglasten Balkonen"
+    }
+  },
+  "catalogs": {
+    "eyebrow": "Downloads",
+    "title": "Kataloge",
+    "description": "Laden Sie unsere Produktkataloge als PDF herunter.",
+    "download": "Herunterladen",
+    "downloadLabel": "{title} herunterladen ({type}, {size})",
+    "fileLanguage": "Sprache: {languages}",
+    "coverAlt": "Titelseite: {title}",
+    "items": {
+      "doors": {
+        "title": "Türenkatalog",
+        "description": "Klassische Türen, Standardtüren und Türfüllungen."
+      },
+      "shading": {
+        "title": "Sonnenschutzkatalog",
+        "description": "Rollläden, Raffstores und Screens."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Sprechen wir über Ihr Projekt",
+    "description": "Wählen Sie eine Abteilung oder einen Markt – wir beraten Sie gern und erstellen Ihnen ein Angebot.",
+    "highlighted": "Für Sie",
+    "phones": "Telefon",
+    "emails": "E-Mail",
+    "groups": {
+      "poland": {
+        "title": "Polen – Hauptsitz",
+        "description": "Zentrale und allgemeine Anfragen"
+      },
+      "france": {
+        "title": "Frankreich",
+        "description": "Anfragen und Angebote für Kunden in Frankreich"
+      },
+      "quotes": {
+        "title": "Angebotsabteilung",
+        "description": "Angebote und Preisanfragen"
+      },
+      "technical": {
+        "title": "Technische Beratung",
+        "description": "Unterstützung bei der Auswahl der Lösung"
+      },
+      "shading": {
+        "title": "Sonnenschutz",
+        "description": "Rollläden, Raffstores, Screens"
+      },
+      "cnc": {
+        "title": "CNC-Bearbeitung und Pulverbeschichtung",
+        "description": "Projekte, Angebote für Bearbeitung und Beschichtung"
+      },
+      "accounting": {
+        "title": "Buchhaltung",
+        "description": "Rechnungen und Zahlungen"
+      }
+    },
+    "address": {
+      "title": "Adresse",
+      "openMap": "In Google Maps anzeigen",
+      "openMapLabel": "Adresse in Google Maps anzeigen ({newTab})"
+    },
+    "social": {
+      "title": "Soziale Medien",
+      "description": "Verfolgen Sie unsere neuesten Projekte.",
+      "profileLabel": "AKPO auf {name} ({newTab})"
+    }
+  },
+  "footer": {
+    "tagline": "Aluminiumelemente, Fassaden und Glaskonstruktionen seit 2004.",
+    "navigation": "Schnellzugriff",
+    "company": "Firmendaten",
+    "follow": "Folgen Sie uns",
+    "nip": "NIP (Steuernummer)",
+    "regon": "REGON",
+    "krs": "KRS",
+    "shareCapital": "Stammkapital",
+    "copyright": "© {year} {name}. Alle Rechte vorbehalten."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "back": "Zur Startseite"
+  }
+}

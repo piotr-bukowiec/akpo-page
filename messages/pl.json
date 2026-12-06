@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "title": "AKPO Konstrukcje Aluminiowe – stolarka aluminiowa, fasady, konstrukcje szklane",
+    "description": "Producent stolarki aluminiowej od 2004 roku: systemy okienno-drzwiowe i przesuwne, stolarka przeciwpożarowa EI30–EI120, fasady, elewacje wentylowane, konstrukcje całoszklane, osłony przeciwsłoneczne i obróbka CNC.",
+    "ogImageAlt": "Nowoczesny budynek z przeszkloną fasadą wykonaną przez AKPO"
+  },
+  "common": {
+    "skipToContent": "Przejdź do treści",
+    "close": "Zamknij",
+    "openMenu": "Otwórz menu",
+    "menu": "Menu",
+    "mainNavigation": "Nawigacja główna",
+    "toggleTheme": "Zmień motyw kolorystyczny",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "themeSystem": "Systemowy",
+    "changeLanguage": "Zmień język (obecnie: {language})",
+    "ext": "wew. {ext}",
+    "opensInNewTab": "otwiera się w nowej karcie",
+    "logoAlt": "AKPO Konstrukcje Aluminiowe",
+    "homeLink": "AKPO – początek strony"
+  },
+  "languages": {
+    "pl": "Polski",
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "about": "O nas",
+    "offer": "Oferta",
+    "cnc": "Obróbka CNC",
+    "projects": "Realizacje",
+    "catalogs": "Katalogi",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Konstrukcje aluminiowe od 2004 roku",
+    "title": "Stolarka aluminiowa dla nowoczesnej architektury",
+    "subtitle": "Produkujemy i montujemy stolarkę aluminiową, fasady, konstrukcje całoszklane oraz rozwiązania przeciwpożarowe – dla firm, inwestorów i klientów indywidualnych w Polsce i za granicą.",
+    "ctaOffer": "Zobacz ofertę",
+    "ctaContact": "Skontaktuj się",
+    "imageAlt": "Nowoczesny budynek z czarną elewacją i przeszklonym szczytem – realizacja AKPO",
+    "highlightsLabel": "Nasze atuty",
+    "highlights": {
+      "experience": "Ponad 20 lat doświadczenia",
+      "production": "Własna produkcja",
+      "machinery": "Nowoczesny park maszynowy",
+      "installation": "Transport i montaż",
+      "custom": "Indywidualne rozwiązania"
+    }
+  },
+  "about": {
+    "eyebrow": "O nas",
+    "title": "Doświadczenie, własna produkcja i indywidualne podejście",
+    "lead": "Działamy na rynku od 2004 roku. Kompleksowo obsługujemy firmy i klientów indywidualnych w zakresie produkcji oraz montażu stolarki aluminiowej, elewacji wentylowanych, fasad i konstrukcji całoszklanych.",
+    "body1": "Dobra organizacja produkcji pozwala nam kontrolować jakość na każdym etapie – od analizy materiałów i surowców po odbiór gotowego wyrobu. Nowoczesny park maszynowy i doświadczona kadra umożliwiają realizację niestandardowych rozwiązań i sprawną obsługę inwestycji.",
+    "body2": "Do każdego zlecenia podchodzimy indywidualnie. Służymy doradztwem technicznym, które pomaga zoptymalizować przyjęte rozwiązania pod względem kosztów i estetyki. Nasze realizacje zyskały uznanie klientów w kraju i za granicą, gdzie mamy stałych odbiorców.",
+    "partnersTitle": "Nasi partnerzy",
+    "partnersDescription": "Pracujemy na systemach i materiałach wiodących producentów z Polski i Europy.",
+    "partnerLink": "{name} – strona producenta ({newTab})",
+    "partnerLogoAlt": "Logo {name}",
+    "imageAlt": "Dom w stylu górskim z dużymi przeszkleniami i balustradami szklanymi – realizacja AKPO"
+  },
+  "offer": {
+    "eyebrow": "Oferta",
+    "title": "Kompleksowe rozwiązania z aluminium i szkła",
+    "description": "Od doradztwa i pomiaru, przez produkcję we własnym zakładzie, po transport i montaż.",
+    "catalogLink": "Zobacz katalog",
+    "ctaTitle": "Potrzebujesz rozwiązania na wymiar?",
+    "ctaText": "Projektujemy i wykonujemy również konstrukcje niestandardowe. Opowiedz nam o swoim projekcie – doradzimy i przygotujemy wycenę.",
+    "ctaButton": "Zapytaj o wycenę",
+    "items": {
+      "aluminium": {
+        "title": "Stolarka aluminiowa",
+        "description": "Systemowe i niesystemowe konstrukcje aluminiowo-szklane na profilach wiodących producentów.",
+        "imageAlt": "Przeszklona elewacja domu z aluminiowymi ramami okien",
+        "features": {
+          "windowsDoors": "Systemy okienno-drzwiowe",
+          "sliding": "Systemy przesuwne",
+          "fireRated": "Stolarka przeciwpożarowa EI30, EI60, EI120",
+          "facades": "Fasady i ściany osłonowe",
+          "winterGardens": "Ogrody zimowe i pergole",
+          "additional": "Daszki szklane, żaluzje ścienne, łamacze światła"
+        }
+      },
+      "facades": {
+        "title": "Elewacje wentylowane",
+        "description": "Wykonujemy elewacje wentylowane wraz z prefabrykacją okładzin we własnym zakładzie.",
+        "imageAlt": "Fragment budynku z elewacją wentylowaną z dużych płyt",
+        "features": {
+          "composite": "Aluminiowe płyty kompozytowe",
+          "hpl": "Płyty HPL",
+          "fibreCement": "Płyty włókno-cementowe",
+          "rockpanel": "Płyty Rockpanel",
+          "fabrication": "Fabrykacja i prefabrykacja płyt Alucobond"
+        }
+      },
+      "glass": {
+        "title": "Konstrukcje całoszklane",
+        "description": "Lekkie, nowoczesne konstrukcje ze szkła hartowanego, które otwierają wnętrza na światło.",
+        "imageAlt": "Budynek z balustradą szklaną i przeszkloną ścianą parteru",
+        "features": {
+          "structures": "Konstrukcje ze szkła hartowanego",
+          "balustrades": "Balustrady szklane",
+          "canopies": "Daszki szklane"
+        }
+      },
+      "shading": {
+        "title": "Osłony przeciwsłoneczne",
+        "description": "Chronią przed nagrzewaniem i wzrokiem z zewnątrz, nadając elewacji nowoczesny charakter.",
+        "imageAlt": "Aluminiowe żaluzje fasadowe na przeszklonej elewacji",
+        "features": {
+          "rollerShutters": "Rolety podtynkowe SPE, nadstawne SKB Styroterm i adaptacyjne",
+          "blinds": "Żaluzje fasadowe z regulowanymi lamelami",
+          "screens": "Screeny",
+          "insectScreen": "Opcjonalnie ze zintegrowaną moskitierą"
+        }
+      },
+      "gates": {
+        "title": "Bramy garażowe i przemysłowe",
+        "description": "Bramy dla domów jednorodzinnych, garaży zbiorczych i obiektów przemysłowych.",
+        "imageAlt": "Antracytowa brama segmentowa w nowoczesnym domu",
+        "features": {
+          "sectional": "Bramy segmentowe UniPro i UniTherm",
+          "upAndOver": "Bramy uchylne",
+          "sideHinged": "Bramy rozwierne",
+          "industrial": "Bramy przemysłowe",
+          "roller": "Bramy roletowe"
+        }
+      },
+      "insectScreens": {
+        "title": "Moskitiery",
+        "description": "Skuteczna ochrona przed owadami bez rezygnacji ze świeżego powietrza i widoku.",
+        "imageAlt": "Duże przesuwne okna tarasowe w salonie",
+        "features": {
+          "windows": "Moskitiery okienne",
+          "integrated": "Moskitiery zintegrowane z roletami i screenami"
+        }
+      },
+      "doors": {
+        "title": "Drzwi",
+        "description": "Drzwi aluminiowe w wielu wzorach – szczegóły znajdziesz w naszym katalogu.",
+        "imageAlt": "Nowoczesne drzwi wejściowe z pionowym uchwytem",
+        "features": {
+          "classic": "Drzwi klasyczne",
+          "standard": "Drzwi standardowe",
+          "panels": "Panele drzwiowe"
+        }
+      }
+    }
+  },
+  "cnc": {
+    "eyebrow": "Obróbka CNC",
+    "title": "Obróbka metali i aluminium na zamówienie",
+    "lead": "Oferujemy walcowanie profili aluminiowych i blach, gięcie CNC, cięcie laserowe, frezowanie i lakierowanie proszkowe. Wykonujemy zarówno pojedyncze elementy, jak i duże serie dla branży budowlanej, przemysłowej oraz producentów konstrukcji aluminiowych – precyzyjnie i powtarzalnie, zgodnie z dokumentacją klienta.",
+    "capabilities": {
+      "rolling": {
+        "title": "Walcowanie profili i blach",
+        "description": "Walcujemy profile aluminiowe oraz blachy stalowe, aluminiowe i ocynkowane, uzyskując zadany promień gięcia i kształt."
+      },
+      "bending": {
+        "title": "Gięcie blach CNC",
+        "description": "Na prasach krawędziowych CNC wykonujemy obróbki blacharskie na wymiar, kasetony elewacyjne, osłony, maskownice i parapety."
+      },
+      "laser": {
+        "title": "Cięcie laserowe",
+        "description": "Precyzyjnie wycinamy detale o złożonych kształtach z aluminium, stali i blach ocynkowanych o różnych grubościach."
+      },
+      "finishing": {
+        "title": "Frezowanie i lakierowanie",
+        "description": "Ofertę uzupełniają frezowanie CNC, śrutowanie, piaskowanie oraz lakierowanie proszkowe na dowolny kolor z palety RAL."
+      }
+    },
+    "applicationsTitle": "Elementy wykonujemy m.in. do",
+    "applications": {
+      "facades": "fasad aluminiowych",
+      "glass": "konstrukcji całoszklanych",
+      "ventilated": "elewacji wentylowanych",
+      "windows": "systemów okiennych i drzwiowych",
+      "architectural": "zabudów architektonicznych",
+      "steel": "konstrukcji stalowych",
+      "special": "podkonstrukcji i elementów specjalnych"
+    },
+    "quote": {
+      "title": "Wycena projektu",
+      "intro": "Aby przygotować wycenę, prześlij nam:",
+      "items": {
+        "documentation": "dokumentację techniczną",
+        "drawing": "rysunek lub szkic",
+        "material": "informację o materiale",
+        "quantity": "liczbę elementów"
+      },
+      "formats": "Akceptowane formaty plików: {formats}"
+    },
+    "images": {
+      "cnc1": "Polerowane aluminiowe okładziny kolumn przy wejściu do budynku",
+      "cnc2": "Walcowane arkusze blachy aluminiowej",
+      "cnc3": "Kolumny z walcowanej blachy przed przeszkloną elewacją",
+      "cnc4": "Ażurowy panel ze wzorem wyciętym laserowo",
+      "cnc5": "Panele dekoracyjne z wycinanymi wzorami na ścianie",
+      "cnc6": "Ażurowa przesłona elewacyjna w kolorze cortenu"
+    }
+  },
+  "process": {
+    "eyebrow": "Jak działamy",
+    "title": "Od projektu do realizacji",
+    "description": "Prowadzimy inwestycję kompleksowo – jeden partner od pierwszej rozmowy po montaż.",
+    "steps": {
+      "advice": {
+        "title": "Doradztwo",
+        "description": "Poznajemy potrzeby, doradzamy najlepsze rozwiązania, wykonujemy bezpłatny pomiar i wycenę."
+      },
+      "production": {
+        "title": "Produkcja",
+        "description": "Własna produkcja i kontrola jakości na każdym etapie."
+      },
+      "transport": {
+        "title": "Transport",
+        "description": "Bezpieczna dostawa konstrukcji na miejsce inwestycji."
+      },
+      "installation": {
+        "title": "Montaż",
+        "description": "Profesjonalny montaż, a także demontaż i utylizacja starych okien, drzwi i parapetów."
+      }
+    }
+  },
+  "projectsSection": {
+    "eyebrow": "Realizacje",
+    "title": "Nasze realizacje",
+    "description": "Wybrane obiekty, przy których pracowaliśmy. Kliknij zdjęcie, aby je powiększyć.",
+    "previous": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie",
+    "enlarge": "Powiększ zdjęcie: {alt}",
+    "counter": "Zdjęcie {current} z {total}"
+  },
+  "projects": {
+    "project1": {
+      "title": "Realizacja 1",
+      "alt1": "Przeszklony szczyt budynku z ciemną elewacją i drewnianym wykończeniem okapu",
+      "alt2": "Narożnik budynku z czarną okładziną i przeszklonym szczytem",
+      "alt3": "Czarny budynek z dużym przeszklonym szczytem i parkingiem przed wejściem"
+    },
+    "project2": {
+      "title": "Realizacja 2",
+      "alt1": "Elewacja szpitala z pasmami okien na tle błękitnego nieba",
+      "alt2": "Pasma okien na jasnej elewacji budynku szpitala",
+      "alt3": "Napis „Szpital” na elewacji z ciągami okien aluminiowych"
+    },
+    "project3": {
+      "title": "Realizacja 3",
+      "alt1": "Duża przesuwna ściana szklana z odbiciem górskich domów w śniegu",
+      "alt2": "Dom w stylu górskim z blaszanym dachem i balustradami szklanymi",
+      "alt3": "Przeszklony szczyt i balustrada szklana domu w stylu górskim"
+    },
+    "project4": {
+      "title": "Realizacja 4",
+      "alt1": "Elewacja wentylowana z jasnych płyt z pasmem okien",
+      "alt2": "Jasne płyty elewacyjne i okna pod drewnianym okapem",
+      "alt3": "Dom z jasną elewacją wentylowaną i przeszkloną lukarną"
+    },
+    "project5": {
+      "title": "Realizacja 5",
+      "alt1": "Budynek wielorodzinny z miedzianymi i czarnymi płytami kompozytowymi",
+      "alt2": "Fasada z miedzianymi płytami i szklanymi balustradami widziana od dołu",
+      "alt3": "Narożnik budynku z miedzianą okładziną i szklanymi balkonami"
+    }
+  },
+  "catalogs": {
+    "eyebrow": "Do pobrania",
+    "title": "Katalogi",
+    "description": "Pobierz katalogi produktów w formacie PDF.",
+    "download": "Pobierz",
+    "downloadLabel": "Pobierz {title} ({type}, {size})",
+    "fileLanguage": "Język: {languages}",
+    "coverAlt": "Okładka: {title}",
+    "items": {
+      "doors": {
+        "title": "Katalog drzwi",
+        "description": "Drzwi klasyczne, standardowe i panele drzwiowe."
+      },
+      "shading": {
+        "title": "Katalog osłon przeciwsłonecznych",
+        "description": "Rolety, żaluzje fasadowe i screeny."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Porozmawiajmy o Twojej inwestycji",
+    "description": "Wybierz dział lub rynek – chętnie doradzimy i przygotujemy wycenę.",
+    "highlighted": "Dla Ciebie",
+    "phones": "Telefon",
+    "emails": "E-mail",
+    "groups": {
+      "poland": {
+        "title": "Polska – centrala",
+        "description": "Biuro i zapytania ogólne"
+      },
+      "france": {
+        "title": "Francja",
+        "description": "Zapytania i wyceny dla klientów z Francji"
+      },
+      "quotes": {
+        "title": "Ofertowanie",
+        "description": "Wyceny i zapytania ofertowe"
+      },
+      "technical": {
+        "title": "Doradztwo techniczne",
+        "description": "Pomoc w doborze rozwiązań"
+      },
+      "shading": {
+        "title": "Osłony przeciwsłoneczne",
+        "description": "Rolety, żaluzje fasadowe, screeny"
+      },
+      "cnc": {
+        "title": "Obróbka CNC i lakierowanie",
+        "description": "Projekty, wyceny obróbki i lakierowania"
+      },
+      "accounting": {
+        "title": "Księgowość",
+        "description": "Faktury i rozliczenia"
+      }
+    },
+    "address": {
+      "title": "Adres",
+      "openMap": "Pokaż na mapie Google",
+      "openMapLabel": "Pokaż adres na mapie Google ({newTab})"
+    },
+    "social": {
+      "title": "Media społecznościowe",
+      "description": "Śledź nasze najnowsze realizacje.",
+      "profileLabel": "AKPO na {name} ({newTab})"
+    }
+  },
+  "footer": {
+    "tagline": "Stolarka aluminiowa, fasady i konstrukcje szklane od 2004 roku.",
+    "navigation": "Na skróty",
+    "company": "Dane firmy",
+    "follow": "Obserwuj nas",
+    "nip": "NIP",
+    "regon": "REGON",
+    "krs": "KRS",
+    "shareCapital": "Kapitał zakładowy",
+    "copyright": "© {year} {name}. Wszelkie prawa zastrzeżone."
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "back": "Wróć na stronę główną"
+  }
+}

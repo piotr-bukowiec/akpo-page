@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "title": "AKPO – menuiserie aluminium, façades et structures en verre",
+    "description": "Fabricant de menuiseries aluminium depuis 2004 : fenêtres, portes et systèmes coulissants, menuiserie coupe-feu EI30–EI120, murs-rideaux, façades ventilées, structures tout verre, protections solaires et usinage CNC.",
+    "ogImageAlt": "Bâtiment moderne avec une façade vitrée réalisée par AKPO"
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "close": "Fermer",
+    "openMenu": "Ouvrir le menu",
+    "menu": "Menu",
+    "mainNavigation": "Navigation principale",
+    "toggleTheme": "Changer de thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "changeLanguage": "Changer de langue (actuelle : {language})",
+    "ext": "poste {ext}",
+    "opensInNewTab": "s’ouvre dans un nouvel onglet",
+    "logoAlt": "AKPO Konstrukcje Aluminiowe",
+    "homeLink": "AKPO – haut de page"
+  },
+  "languages": {
+    "pl": "Polski",
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "about": "À propos",
+    "offer": "Notre offre",
+    "cnc": "Usinage CNC",
+    "projects": "Réalisations",
+    "catalogs": "Catalogues",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "L’aluminium, notre passion depuis 2004",
+    "title": "Des menuiseries aluminium sur mesure, de la conception à la pose",
+    "subtitle": "Nous fabriquons et posons des menuiseries aluminium, des façades, des structures tout verre et des solutions coupe-feu pour les entreprises, les maîtres d’ouvrage et les particuliers, en Pologne comme à l’étranger.",
+    "ctaOffer": "Découvrir notre offre",
+    "ctaContact": "Nous contacter",
+    "imageAlt": "Bâtiment moderne à façade noire avec pignon entièrement vitré – réalisation AKPO",
+    "highlightsLabel": "Nos atouts",
+    "highlights": {
+      "experience": "Plus de 20 ans d’expérience",
+      "production": "Fabrication en propre",
+      "machinery": "Parc de machines moderne",
+      "installation": "Transport et pose",
+      "custom": "Solutions sur mesure"
+    }
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Expérience, fabrication en propre et approche personnalisée",
+    "lead": "Présents sur le marché depuis 2004, nous accompagnons les entreprises et les particuliers dans la fabrication et la pose de menuiseries aluminium, de façades ventilées, de murs-rideaux et de structures tout verre.",
+    "body1": "Une organisation rigoureuse de la production nous permet de contrôler la qualité à chaque étape, de l’analyse des matériaux et matières premières jusqu’au contrôle du produit fini. Notre parc de machines moderne et notre équipe expérimentée nous permettent de réaliser des solutions hors standard et de mener les chantiers efficacement.",
+    "body2": "Chaque projet fait l’objet d’une approche individuelle. Nous vous accompagnons avec un conseil technique visant à optimiser les solutions retenues, tant sur le plan des coûts que de l’esthétique. Nos réalisations sont appréciées par nos clients en Pologne et à l’étranger, où nous comptons de nombreux partenaires fidèles.",
+    "partnersTitle": "Nos partenaires",
+    "partnersDescription": "Nous travaillons avec les systèmes et matériaux des principaux fabricants polonais et européens.",
+    "partnerLink": "{name} – site du fabricant ({newTab})",
+    "partnerLogoAlt": "Logo {name}",
+    "imageAlt": "Maison de style montagnard avec grandes baies vitrées et garde-corps en verre – réalisation AKPO"
+  },
+  "offer": {
+    "eyebrow": "Notre offre",
+    "title": "Des solutions complètes en aluminium et en verre",
+    "description": "Du conseil et de la prise de mesures à la fabrication dans notre usine, jusqu’au transport et à la pose.",
+    "catalogLink": "Voir le catalogue",
+    "ctaTitle": "Besoin d’une solution sur mesure ?",
+    "ctaText": "Nous concevons et réalisons aussi des ouvrages hors standard. Parlez-nous de votre projet : nous vous conseillerons et établirons un devis.",
+    "ctaButton": "Demander un devis",
+    "items": {
+      "aluminium": {
+        "title": "Menuiserie aluminium",
+        "description": "Ensembles aluminium et verre, sur systèmes de gammistes reconnus ou sur mesure.",
+        "imageAlt": "Façade de maison largement vitrée avec menuiseries aluminium",
+        "features": {
+          "windowsDoors": "Systèmes de fenêtres et de portes",
+          "sliding": "Systèmes coulissants",
+          "fireRated": "Menuiserie coupe-feu EI30, EI60, EI120",
+          "facades": "Façades et murs-rideaux",
+          "winterGardens": "Jardins d’hiver et pergolas",
+          "additional": "Marquises en verre, persiennes murales, brise-soleil"
+        }
+      },
+      "facades": {
+        "title": "Façades ventilées",
+        "description": "Nous réalisons des façades ventilées et préfabriquons les parements dans notre propre atelier.",
+        "imageAlt": "Partie d’un bâtiment avec façade ventilée en grands panneaux",
+        "features": {
+          "composite": "Panneaux composites aluminium",
+          "hpl": "Panneaux stratifiés HPL",
+          "fibreCement": "Panneaux en fibres-ciment",
+          "rockpanel": "Panneaux Rockpanel",
+          "fabrication": "Façonnage et préfabrication de panneaux Alucobond"
+        }
+      },
+      "glass": {
+        "title": "Structures tout verre",
+        "description": "Des structures légères et modernes en verre trempé qui ouvrent les espaces à la lumière.",
+        "imageAlt": "Bâtiment avec garde-corps en verre et rez-de-chaussée entièrement vitré",
+        "features": {
+          "structures": "Structures en verre trempé",
+          "balustrades": "Garde-corps en verre",
+          "canopies": "Marquises en verre"
+        }
+      },
+      "shading": {
+        "title": "Protections solaires",
+        "description": "Elles protègent de la chaleur et des regards tout en donnant à la façade un caractère contemporain.",
+        "imageAlt": "Brise-soleil orientables en aluminium sur une façade vitrée",
+        "features": {
+          "rollerShutters": "Volets roulants encastrés SPE, monobloc SKB Styroterm et en rénovation",
+          "blinds": "Brise-soleil orientables (BSO) à lames réglables",
+          "screens": "Stores screens",
+          "insectScreen": "Moustiquaire intégrée en option"
+        }
+      },
+      "gates": {
+        "title": "Portes de garage et industrielles",
+        "description": "Des portes pour maisons individuelles, garages collectifs et bâtiments industriels.",
+        "imageAlt": "Porte de garage sectionnelle anthracite d’une maison moderne",
+        "features": {
+          "sectional": "Portes sectionnelles UniPro et UniTherm",
+          "upAndOver": "Portes basculantes",
+          "sideHinged": "Portes battantes",
+          "industrial": "Portes industrielles",
+          "roller": "Portes enroulables"
+        }
+      },
+      "insectScreens": {
+        "title": "Moustiquaires",
+        "description": "Une protection efficace contre les insectes, sans renoncer à l’air frais ni à la vue.",
+        "imageAlt": "Grandes baies coulissantes dans un salon",
+        "features": {
+          "windows": "Moustiquaires pour fenêtres",
+          "integrated": "Moustiquaires intégrées aux volets roulants et aux screens"
+        }
+      },
+      "doors": {
+        "title": "Portes",
+        "description": "Des portes en aluminium dans de nombreux modèles – tous les détails dans notre catalogue.",
+        "imageAlt": "Porte d’entrée moderne avec poignée verticale",
+        "features": {
+          "classic": "Portes classiques",
+          "standard": "Portes standard",
+          "panels": "Panneaux de porte"
+        }
+      }
+    }
+  },
+  "cnc": {
+    "eyebrow": "Usinage CNC",
+    "title": "Usinage des métaux et de l’aluminium à la demande",
+    "lead": "Nous proposons le cintrage de profilés aluminium, le roulage de tôles, le pliage CNC, la découpe laser, le fraisage et le thermolaquage. Nous réalisons aussi bien des pièces unitaires que de grandes séries pour le bâtiment, l’industrie et les fabricants de structures aluminium – avec précision et répétabilité, selon les plans du client.",
+    "capabilities": {
+      "rolling": {
+        "title": "Cintrage et roulage",
+        "description": "Nous cintrons des profilés aluminium et roulons des tôles en acier, en aluminium et en acier galvanisé, au rayon et à la forme souhaités."
+      },
+      "bending": {
+        "title": "Pliage CNC",
+        "description": "Sur nos presses plieuses CNC, nous réalisons pièces sur mesure, cassettes de façade, habillages, couvertines et appuis de fenêtre."
+      },
+      "laser": {
+        "title": "Découpe laser",
+        "description": "Nous découpons avec précision des pièces de formes complexes en aluminium, en acier et en acier galvanisé de différentes épaisseurs."
+      },
+      "finishing": {
+        "title": "Fraisage et thermolaquage",
+        "description": "Notre offre est complétée par le fraisage CNC, le grenaillage, le sablage et le thermolaquage dans toutes les teintes RAL."
+      }
+    },
+    "applicationsTitle": "Nos pièces sont destinées notamment aux",
+    "applications": {
+      "facades": "façades aluminium",
+      "glass": "structures tout verre",
+      "ventilated": "façades ventilées",
+      "windows": "systèmes de fenêtres et de portes",
+      "architectural": "aménagements architecturaux",
+      "steel": "structures métalliques",
+      "special": "ossatures et pièces spéciales"
+    },
+    "quote": {
+      "title": "Demande de devis",
+      "intro": "Pour établir votre devis, merci de nous transmettre :",
+      "items": {
+        "documentation": "la documentation technique",
+        "drawing": "un plan ou un croquis",
+        "material": "le type de matériau",
+        "quantity": "les quantités souhaitées"
+      },
+      "formats": "Formats acceptés : {formats}"
+    },
+    "images": {
+      "cnc1": "Habillages de colonnes en aluminium poli à l’entrée d’un bâtiment",
+      "cnc2": "Tôles d’aluminium roulées",
+      "cnc3": "Colonnes en tôle roulée devant une façade vitrée",
+      "cnc4": "Panneau ajouré à motif découpé au laser",
+      "cnc5": "Panneaux décoratifs à motifs découpés sur un mur",
+      "cnc6": "Écran de façade ajouré couleur acier corten"
+    }
+  },
+  "process": {
+    "eyebrow": "Notre méthode",
+    "title": "Du projet à la réalisation",
+    "description": "Un seul interlocuteur pour tout votre projet, du premier échange jusqu’à la pose.",
+    "steps": {
+      "advice": {
+        "title": "Conseil",
+        "description": "Nous analysons vos besoins, recommandons les meilleures solutions et établissons gratuitement métré et devis."
+      },
+      "production": {
+        "title": "Fabrication",
+        "description": "Fabrication dans notre usine et contrôle qualité à chaque étape."
+      },
+      "transport": {
+        "title": "Transport",
+        "description": "Livraison sécurisée des ouvrages sur votre chantier."
+      },
+      "installation": {
+        "title": "Pose",
+        "description": "Pose professionnelle, y compris la dépose et le recyclage des anciennes fenêtres, portes et appuis."
+      }
+    }
+  },
+  "projectsSection": {
+    "eyebrow": "Réalisations",
+    "title": "Nos réalisations",
+    "description": "Une sélection de chantiers auxquels nous avons participé. Cliquez sur une photo pour l’agrandir.",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "enlarge": "Agrandir la photo : {alt}",
+    "counter": "Photo {current} sur {total}"
+  },
+  "projects": {
+    "project1": {
+      "title": "Réalisation 1",
+      "alt1": "Pignon vitré d’un bâtiment à façade sombre avec avant-toit habillé de bois",
+      "alt2": "Angle d’un bâtiment à bardage noir et pignon vitré",
+      "alt3": "Bâtiment noir avec grand pignon vitré et parking devant l’entrée"
+    },
+    "project2": {
+      "title": "Réalisation 2",
+      "alt1": "Façade d’un hôpital avec bandeaux de fenêtres sur ciel bleu",
+      "alt2": "Bandeaux de fenêtres sur la façade claire d’un hôpital",
+      "alt3": "Inscription « Szpital » (hôpital) sur une façade avec rangées de fenêtres aluminium"
+    },
+    "project3": {
+      "title": "Réalisation 3",
+      "alt1": "Grande baie coulissante reflétant des chalets sous la neige",
+      "alt2": "Maison de style montagnard avec toiture métallique et garde-corps en verre",
+      "alt3": "Pignon vitré et garde-corps en verre d’une maison de style montagnard"
+    },
+    "project4": {
+      "title": "Réalisation 4",
+      "alt1": "Façade ventilée en panneaux clairs avec bandeau de fenêtres",
+      "alt2": "Panneaux de façade clairs et fenêtres sous un avant-toit en bois",
+      "alt3": "Maison avec façade ventilée claire et lucarne vitrée"
+    },
+    "project5": {
+      "title": "Réalisation 5",
+      "alt1": "Immeuble résidentiel habillé de panneaux composites cuivre et noirs",
+      "alt2": "Façade en panneaux cuivre avec garde-corps en verre, vue en contre-plongée",
+      "alt3": "Angle d’un immeuble avec bardage cuivre et balcons vitrés"
+    }
+  },
+  "catalogs": {
+    "eyebrow": "Téléchargements",
+    "title": "Catalogues",
+    "description": "Téléchargez nos catalogues produits au format PDF.",
+    "download": "Télécharger",
+    "downloadLabel": "Télécharger {title} ({type}, {size})",
+    "fileLanguage": "Langue : {languages}",
+    "coverAlt": "Couverture : {title}",
+    "items": {
+      "doors": {
+        "title": "Catalogue de portes",
+        "description": "Portes classiques, portes standard et panneaux de porte."
+      },
+      "shading": {
+        "title": "Catalogue des protections solaires",
+        "description": "Volets roulants, brise-soleil orientables et screens."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Parlons de votre projet",
+    "description": "Choisissez un service ou un marché – nous serons heureux de vous conseiller et d’établir un devis.",
+    "highlighted": "Pour vous",
+    "phones": "Téléphone",
+    "emails": "E-mail",
+    "groups": {
+      "poland": {
+        "title": "Pologne – siège",
+        "description": "Accueil et demandes générales"
+      },
+      "france": {
+        "title": "France",
+        "description": "Demandes et devis pour la clientèle française"
+      },
+      "quotes": {
+        "title": "Service devis",
+        "description": "Devis et demandes de prix"
+      },
+      "technical": {
+        "title": "Conseil technique",
+        "description": "Aide au choix des solutions"
+      },
+      "shading": {
+        "title": "Protections solaires",
+        "description": "Volets roulants, BSO, screens"
+      },
+      "cnc": {
+        "title": "Usinage CNC et thermolaquage",
+        "description": "Projets, devis d’usinage et de laquage"
+      },
+      "accounting": {
+        "title": "Comptabilité",
+        "description": "Factures et règlements"
+      }
+    },
+    "address": {
+      "title": "Adresse",
+      "openMap": "Voir sur Google Maps",
+      "openMapLabel": "Voir l’adresse sur Google Maps ({newTab})"
+    },
+    "social": {
+      "title": "Réseaux sociaux",
+      "description": "Suivez nos dernières réalisations.",
+      "profileLabel": "AKPO sur {name} ({newTab})"
+    }
+  },
+  "footer": {
+    "tagline": "Menuiserie aluminium, façades et structures en verre depuis 2004.",
+    "navigation": "Raccourcis",
+    "company": "Informations légales",
+    "follow": "Suivez-nous",
+    "nip": "NIP (n° fiscal)",
+    "regon": "REGON",
+    "krs": "KRS",
+    "shareCapital": "Capital social",
+    "copyright": "© {year} {name}. Tous droits réservés."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous recherchez n’existe pas ou a été déplacée.",
+    "back": "Retour à l’accueil"
+  }
+}

@@ -1,0 +1,7 @@
+.next
+node_modules
+bun.lock
+public
+site-pl
+site-fr
+src/data/images.generated.ts

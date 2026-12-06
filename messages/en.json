@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "title": "AKPO – aluminium windows and doors, façades and glass structures",
+    "description": "Manufacturer of aluminium joinery since 2004: window, door and sliding systems, EI30–EI120 fire-rated joinery, curtain walls, ventilated façades, all-glass structures, sun shading and CNC metalworking.",
+    "ogImageAlt": "Modern building with a glazed façade by AKPO"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "mainNavigation": "Main navigation",
+    "toggleTheme": "Change colour theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "changeLanguage": "Change language (current: {language})",
+    "ext": "ext. {ext}",
+    "opensInNewTab": "opens in a new tab",
+    "logoAlt": "AKPO Konstrukcje Aluminiowe",
+    "homeLink": "AKPO – back to top"
+  },
+  "languages": {
+    "pl": "Polski",
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "about": "About us",
+    "offer": "What we do",
+    "cnc": "CNC machining",
+    "projects": "Projects",
+    "catalogs": "Catalogues",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Aluminium structures since 2004",
+    "title": "Aluminium and glass, engineered for modern architecture",
+    "subtitle": "We manufacture and install aluminium windows and doors, façades, all-glass structures and fire-rated systems for businesses, developers and private clients in Poland and abroad.",
+    "ctaOffer": "Explore our services",
+    "ctaContact": "Get in touch",
+    "imageAlt": "Modern building with black cladding and a fully glazed gable – an AKPO project",
+    "highlightsLabel": "Why AKPO",
+    "highlights": {
+      "experience": "Over 20 years of experience",
+      "production": "In-house manufacturing",
+      "machinery": "Modern machine park",
+      "installation": "Delivery and installation",
+      "custom": "Tailor-made solutions"
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Experience, in-house manufacturing and a personal approach",
+    "lead": "We have been in business since 2004, providing companies and private clients with end-to-end manufacturing and installation of aluminium joinery, ventilated façades, curtain walls and all-glass structures.",
+    "body1": "A well-organised production process lets us control quality at every stage – from checking materials and raw stock to the final inspection of the finished product. Our modern machine park and experienced team allow us to deliver non-standard solutions and run projects efficiently.",
+    "body2": "We treat every order individually and offer technical advice to optimise the chosen solutions in terms of both cost and appearance. Our work is valued by clients in Poland and abroad, where we have many long-standing customers.",
+    "partnersTitle": "Our partners",
+    "partnersDescription": "We work with systems and materials from leading Polish and European manufacturers.",
+    "partnerLink": "{name} – manufacturer’s website ({newTab})",
+    "partnerLogoAlt": "{name} logo",
+    "imageAlt": "Mountain-style house with large glazing and glass balustrades – an AKPO project"
+  },
+  "offer": {
+    "eyebrow": "What we do",
+    "title": "Complete aluminium and glass solutions",
+    "description": "From advice and site measurement, through manufacturing in our own plant, to delivery and installation.",
+    "catalogLink": "See the catalogue",
+    "ctaTitle": "Need a bespoke solution?",
+    "ctaText": "We also design and build non-standard structures. Tell us about your project and we will advise you and prepare a quote.",
+    "ctaButton": "Request a quote",
+    "items": {
+      "aluminium": {
+        "title": "Aluminium joinery",
+        "description": "System and bespoke aluminium-and-glass constructions based on profiles from leading manufacturers.",
+        "imageAlt": "Glazed house façade with aluminium window frames",
+        "features": {
+          "windowsDoors": "Window and door systems",
+          "sliding": "Sliding systems",
+          "fireRated": "Fire-rated joinery EI30, EI60, EI120",
+          "facades": "Façades and curtain walls",
+          "winterGardens": "Conservatories and pergolas",
+          "additional": "Glass canopies, wall louvres, brise-soleil"
+        }
+      },
+      "facades": {
+        "title": "Ventilated façades",
+        "description": "We build ventilated façades and prefabricate the cladding panels in our own workshop.",
+        "imageAlt": "Part of a building with a ventilated façade of large panels",
+        "features": {
+          "composite": "Aluminium composite panels",
+          "hpl": "HPL panels",
+          "fibreCement": "Fibre-cement panels",
+          "rockpanel": "Rockpanel boards",
+          "fabrication": "Alucobond panel fabrication and prefabrication"
+        }
+      },
+      "glass": {
+        "title": "All-glass structures",
+        "description": "Light, modern structures made of toughened glass that open interiors up to daylight.",
+        "imageAlt": "Building with a glass balustrade and a fully glazed ground floor",
+        "features": {
+          "structures": "Toughened glass structures",
+          "balustrades": "Glass balustrades",
+          "canopies": "Glass canopies"
+        }
+      },
+      "shading": {
+        "title": "Sun shading",
+        "description": "Keeps interiors cool and private while giving the façade a contemporary look.",
+        "imageAlt": "Aluminium external venetian blinds on a glazed façade",
+        "features": {
+          "rollerShutters": "Concealed SPE, top-mounted SKB Styroterm and retrofit roller shutters",
+          "blinds": "External venetian blinds with adjustable slats",
+          "screens": "Fabric screens",
+          "insectScreen": "Optional integrated insect screen"
+        }
+      },
+      "gates": {
+        "title": "Garage and industrial doors",
+        "description": "Doors for single-family homes, shared garages and industrial buildings.",
+        "imageAlt": "Anthracite sectional garage door on a modern house",
+        "features": {
+          "sectional": "UniPro and UniTherm sectional doors",
+          "upAndOver": "Up-and-over doors",
+          "sideHinged": "Side-hinged doors",
+          "industrial": "Industrial doors",
+          "roller": "Roller doors"
+        }
+      },
+      "insectScreens": {
+        "title": "Insect screens",
+        "description": "Effective protection from insects without giving up fresh air or the view.",
+        "imageAlt": "Large sliding patio windows in a living room",
+        "features": {
+          "windows": "Window insect screens",
+          "integrated": "Insect screens integrated with roller shutters and screens"
+        }
+      },
+      "doors": {
+        "title": "Doors",
+        "description": "Aluminium doors in a wide range of designs – see our catalogue for details.",
+        "imageAlt": "Modern front door with a vertical pull handle",
+        "features": {
+          "classic": "Classic doors",
+          "standard": "Standard doors",
+          "panels": "Door panels"
+        }
+      }
+    }
+  },
+  "cnc": {
+    "eyebrow": "CNC machining",
+    "title": "Custom metal and aluminium fabrication",
+    "lead": "We offer aluminium profile and sheet rolling, CNC bending, laser cutting, milling and powder coating. We produce one-off parts as well as large series for construction, industry and aluminium fabricators – precisely and repeatably, according to the client’s drawings.",
+    "capabilities": {
+      "rolling": {
+        "title": "Profile and sheet rolling",
+        "description": "We roll aluminium profiles as well as steel, aluminium and galvanised sheet to the required radius and shape."
+      },
+      "bending": {
+        "title": "CNC sheet bending",
+        "description": "Our CNC press brakes produce made-to-measure flashings, façade cassettes, covers, trims and window sills."
+      },
+      "laser": {
+        "title": "Laser cutting",
+        "description": "We cut complex, high-precision parts from aluminium, steel and galvanised sheet in various thicknesses."
+      },
+      "finishing": {
+        "title": "Milling and powder coating",
+        "description": "Our service is completed by CNC milling, shot blasting, sandblasting and powder coating in any RAL colour."
+      }
+    },
+    "applicationsTitle": "Typical applications include",
+    "applications": {
+      "facades": "aluminium façades",
+      "glass": "all-glass structures",
+      "ventilated": "ventilated façades",
+      "windows": "window and door systems",
+      "architectural": "architectural fit-outs",
+      "steel": "steel structures",
+      "special": "substructures and special components"
+    },
+    "quote": {
+      "title": "Request a quote",
+      "intro": "To prepare a quote, please send us:",
+      "items": {
+        "documentation": "technical documentation",
+        "drawing": "a drawing or sketch",
+        "material": "material details",
+        "quantity": "the number of parts"
+      },
+      "formats": "Accepted file formats: {formats}"
+    },
+    "images": {
+      "cnc1": "Polished aluminium column cladding at a building entrance",
+      "cnc2": "Rolled aluminium sheets",
+      "cnc3": "Rolled sheet-metal columns in front of a glazed façade",
+      "cnc4": "Perforated panel with a laser-cut pattern",
+      "cnc5": "Decorative panels with cut-out patterns on a wall",
+      "cnc6": "Perforated corten-coloured façade screen"
+    }
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "From design to completion",
+    "description": "One partner for your entire project, from the first conversation to installation.",
+    "steps": {
+      "advice": {
+        "title": "Consultation",
+        "description": "We learn your needs, recommend the best solutions and provide a free site survey and quote."
+      },
+      "production": {
+        "title": "Manufacturing",
+        "description": "Made in our own plant, with quality control at every stage."
+      },
+      "transport": {
+        "title": "Delivery",
+        "description": "Safe delivery of the structures to your site."
+      },
+      "installation": {
+        "title": "Installation",
+        "description": "Professional installation, including removal and disposal of old windows, doors and sills."
+      }
+    }
+  },
+  "projectsSection": {
+    "eyebrow": "Projects",
+    "title": "Our projects",
+    "description": "A selection of buildings we have worked on. Click a photo to enlarge it.",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "enlarge": "Enlarge photo: {alt}",
+    "counter": "Photo {current} of {total}"
+  },
+  "projects": {
+    "project1": {
+      "title": "Project 1",
+      "alt1": "Glazed gable of a building with dark cladding and timber-finish eaves",
+      "alt2": "Corner of a building with black cladding and a glazed gable",
+      "alt3": "Black building with a large glazed gable and parking in front of the entrance"
+    },
+    "project2": {
+      "title": "Project 2",
+      "alt1": "Hospital façade with ribbon windows against a blue sky",
+      "alt2": "Ribbon windows on the light façade of a hospital building",
+      "alt3": "“Szpital” (hospital) lettering on a façade with rows of aluminium windows"
+    },
+    "project3": {
+      "title": "Project 3",
+      "alt1": "Large sliding glass wall reflecting mountain houses in the snow",
+      "alt2": "Mountain-style house with a metal roof and glass balustrades",
+      "alt3": "Glazed gable and glass balustrade of a mountain-style house"
+    },
+    "project4": {
+      "title": "Project 4",
+      "alt1": "Ventilated façade of light panels with a band of windows",
+      "alt2": "Light façade panels and windows under timber eaves",
+      "alt3": "House with a light ventilated façade and a glazed dormer"
+    },
+    "project5": {
+      "title": "Project 5",
+      "alt1": "Apartment building clad in copper and black composite panels",
+      "alt2": "Façade with copper panels and glass balustrades seen from below",
+      "alt3": "Building corner with copper cladding and glass balconies"
+    }
+  },
+  "catalogs": {
+    "eyebrow": "Downloads",
+    "title": "Catalogues",
+    "description": "Download our product catalogues as PDF files.",
+    "download": "Download",
+    "downloadLabel": "Download {title} ({type}, {size})",
+    "fileLanguage": "Language: {languages}",
+    "coverAlt": "Cover: {title}",
+    "items": {
+      "doors": {
+        "title": "Door catalogue",
+        "description": "Classic doors, standard doors and door panels."
+      },
+      "shading": {
+        "title": "Sun shading catalogue",
+        "description": "Roller shutters, external venetian blinds and screens."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s talk about your project",
+    "description": "Choose a department or market – we will be happy to advise you and prepare a quote.",
+    "highlighted": "For you",
+    "phones": "Phone",
+    "emails": "E-mail",
+    "groups": {
+      "poland": {
+        "title": "Poland – head office",
+        "description": "Reception and general enquiries"
+      },
+      "france": {
+        "title": "France",
+        "description": "Enquiries and quotes for clients in France"
+      },
+      "quotes": {
+        "title": "Quotations",
+        "description": "Quotes and price enquiries"
+      },
+      "technical": {
+        "title": "Technical advice",
+        "description": "Help choosing the right solution"
+      },
+      "shading": {
+        "title": "Sun shading",
+        "description": "Roller shutters, venetian blinds, screens"
+      },
+      "cnc": {
+        "title": "CNC machining and powder coating",
+        "description": "Projects, machining and coating quotes"
+      },
+      "accounting": {
+        "title": "Accounts",
+        "description": "Invoices and payments"
+      }
+    },
+    "address": {
+      "title": "Address",
+      "openMap": "Show on Google Maps",
+      "openMapLabel": "Show the address on Google Maps ({newTab})"
+    },
+    "social": {
+      "title": "Social media",
+      "description": "Follow our latest projects.",
+      "profileLabel": "AKPO on {name} ({newTab})"
+    }
+  },
+  "footer": {
+    "tagline": "Aluminium joinery, façades and glass structures since 2004.",
+    "navigation": "Quick links",
+    "company": "Company details",
+    "follow": "Follow us",
+    "nip": "NIP (tax ID)",
+    "regon": "REGON",
+    "krs": "KRS",
+    "shareCapital": "Share capital",
+    "copyright": "© {year} {name}. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to the home page"
+  }
+}

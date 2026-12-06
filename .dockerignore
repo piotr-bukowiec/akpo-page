@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+site-pl
+site-fr
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.log
+.env*
