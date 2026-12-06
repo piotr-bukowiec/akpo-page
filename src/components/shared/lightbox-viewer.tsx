@@ -22,7 +22,6 @@ declare module "yet-another-react-lightbox" {
     blurDataURL?: string;
     title?: string;
     description?: string;
-    counter?: string;
   }
 }
 
@@ -38,8 +37,8 @@ const BUTTON = 36;
 /**
  * Where the 4:3 image sits inside YARL's container: as large as fits (max 1120px wide, 75% of the
  * height, room left for a baseline caption), with image + baseline caption vertically centred. It
- * depends only on the container size – never on the slide – so image, arrows, close button, title and
- * counter never move when switching photos; only the caption below grows or shrinks downward.
+ * depends only on the container size – never on the slide – so image, arrows, close button, and
+ * title never move when switching photos; only the caption below grows or shrinks downward.
  */
 function geometry({ width, height }: ContainerRect) {
   const imageWidth = Math.max(
@@ -149,7 +148,7 @@ function CloseButton({ label }: { label: string }) {
 }
 
 /**
- * Caption under the image: title + counter on one row, description below. Its top edge is fixed; its
+ * Caption under the image: title, description below. Its top edge is fixed; its
  * height animates (motion) to the new slide's text, capped at the viewport (scrolls as a last resort).
  */
 function LightboxCaption() {
@@ -173,15 +172,7 @@ function LightboxCaption() {
       transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
     >
       <div ref={contentRef} className="px-1">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-heading text-lg leading-7 font-bold">{currentSlide.title}</h2>
-          {currentSlide.counter && (
-            <span className="shrink-0 whitespace-nowrap text-muted-foreground tabular-nums">
-              {currentSlide.counter}
-            </span>
-          )}
-        </div>
-        <p className="mt-1 leading-5 text-muted-foreground">{currentSlide.alt}</p>
+        <h2 className="font-heading text-lg leading-7 font-bold">{currentSlide.title}</h2>
         {currentSlide.description && <p className="mt-1 leading-5 text-muted-foreground">{currentSlide.description}</p>}
       </div>
     </m.div>
@@ -199,7 +190,7 @@ export default function LightboxViewer({ slides, index, onClose, labels }: Light
       open={index !== null}
       index={index ?? 0}
       close={onClose}
-      slides={slides.map(({ image, alt, title, description, counter }) => ({
+      slides={slides.map(({ image, alt, title, description }) => ({
         src: image.src,
         width: image.width,
         height: image.height,
@@ -207,7 +198,6 @@ export default function LightboxViewer({ slides, index, onClose, labels }: Light
         alt,
         title,
         description,
-        counter,
       }))}
       className="akpo-lightbox"
       labels={{ Lightbox: labels.region, Previous: labels.previous, Next: labels.next, Close: labels.close }}

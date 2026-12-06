@@ -11,8 +11,6 @@ export type LightboxSlide = {
   alt: string;
   title: string;
   description?: string;
-  /** "Photo 1 / 3"; omitted for a single photo. */
-  counter?: string;
 };
 
 export type LightboxLabels = {

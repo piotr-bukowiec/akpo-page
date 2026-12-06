@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/lightbox";
 import { SlideImage } from "@/components/shared/slide-image";
 
-export type GallerySlide = LightboxSlide & { counter: string };
+export type GallerySlide = LightboxSlide;
 
 export type GalleryLabels = LightboxLabels & {
   /** Pre-formatted per slide ("Enlarge photo: …"). */
@@ -35,10 +35,9 @@ export function Gallery({ slides, labels }: { slides: GallerySlide[]; labels: Ga
         label={labels.region}
         setApi={setApi}
         captions={slides.map((slide) => (
-          <>
-            <span className="truncate font-semibold">{slide.title}</span>
-            <span className="shrink-0 text-muted-foreground tabular-nums">{slide.counter}</span>
-          </>
+          <span key={slide.image.src} className="truncate font-semibold">
+            {slide.title}
+          </span>
         ))}
       >
         {slides.map((slide, i) => (

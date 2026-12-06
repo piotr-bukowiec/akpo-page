@@ -41,11 +41,10 @@ export function Cnc() {
   const emails = company.contacts.find((g) => g.id === "cnc")?.emails ?? [];
 
   // Texts are resolved on the server; the client lightbox only receives strings.
-  const slides: LightboxSlide[] = images.map(({ key, image }, i) => ({
+  const slides: LightboxSlide[] = images.map(({ key, image }) => ({
     image,
     alt: t(`images.${key}`),
     title: t("title"),
-    counter: tl("counter", { current: i + 1, total: images.length }),
   }));
   const lightboxLabels = { region: t("title"), previous: tl("previous"), next: tl("next"), close: tc("close") };
 

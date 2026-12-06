@@ -26,8 +26,7 @@
     "lightbox": {
       "previous": "Photo précédente",
       "next": "Photo suivante",
-      "enlarge": "Agrandir la photo : {alt}",
-      "counter": "Photo {current} / {total}"
+      "enlarge": "Agrandir la photo : {alt}"
     },
     "copy": {
       "tooltip": "Copier",

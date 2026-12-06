@@ -18,7 +18,9 @@ type CatalogCardProps = {
 export function CatalogCard(props: CatalogCardProps) {
   return (
     // Mobile: compact horizontal card (thumbnail left, text and button right); sm+: large cover
-    <article className="flex items-start gap-4 overflow-hidden rounded-xl border bg-card p-3 sm:items-center sm:gap-0 sm:p-0">
+    // h-full: fill the grid-stretched <li>, so cards in one row are equally tall; sm:items-center then
+    // centres cover and text in both, so the covers line up.
+    <article className="flex h-full items-start gap-4 overflow-hidden rounded-xl border bg-card p-3 sm:items-center sm:gap-0 sm:p-0">
       {/* Keep the cover's own landscape ratio so its printed title is never cropped */}
       <div className="relative aspect-[1.41] w-28 shrink-0 overflow-hidden rounded-md shadow-sm sm:m-5 sm:mr-0 sm:w-56 sm:rounded-lg sm:shadow-md xl:w-64">
         <Image

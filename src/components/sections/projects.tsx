@@ -12,12 +12,11 @@ export function Projects() {
 
   // Texts are resolved on the server; the client gallery only receives strings.
   const slides: GallerySlide[] = projects.flatMap((project) =>
-    project.images.map((image, i) => ({
+    project.images.map((image) => ({
       image: image.src,
       alt: tp(image.altKey),
       title: tp(project.titleKey),
       description: project.descriptionKey ? tp(project.descriptionKey) : undefined,
-      counter: tl("counter", { current: i + 1, total: project.images.length }),
     })),
   );
 
