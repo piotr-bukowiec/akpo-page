@@ -1,16 +1,15 @@
 import { useTranslations } from "next-intl";
-import { AppImage } from "@/components/shared/app-image";
+import Image from "next/image";
+import aboutImage from "@/assets/images/projects/12b.webp";
 import { LightboxGroup, LightboxTrigger } from "@/components/shared/lightbox";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
-import { imageMeta, type ImagePath } from "@/data/images.generated";
 import { PartnerLogos } from "./partner-logos";
 
 export function About() {
   const t = useTranslations("about");
   const tc = useTranslations("common");
   const tl = useTranslations("common.lightbox");
-  const image: ImagePath = "/images/projects/12b.webp";
   const labels = { region: t("title"), previous: tl("previous"), next: tl("next"), close: tc("close") };
 
   return (
@@ -29,19 +28,17 @@ export function About() {
             aria-hidden
             className="absolute -right-3 -bottom-3 hidden h-full w-full rounded-2xl border-2 border-gold-soft/60 sm:block"
           />
-          <LightboxGroup
-            slides={[{ ...imageMeta[image], src: image, alt: t("imageAlt"), title: t("title") }]}
-            labels={labels}
-          >
+          <LightboxGroup slides={[{ image: aboutImage, alt: t("imageAlt"), title: t("title") }]} labels={labels}>
             <LightboxTrigger
               index={0}
               label={tl("enlarge", { alt: t("imageAlt") })}
               className="w-full overflow-hidden rounded-2xl shadow-xl"
             >
-              <AppImage
-                src={image}
+              <Image
+                src={aboutImage}
+                placeholder="blur"
                 alt={t("imageAlt")}
-                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 576px, (min-width: 1024px) calc(50vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                 className="block aspect-[4/3] w-full object-cover"
               />
             </LightboxTrigger>

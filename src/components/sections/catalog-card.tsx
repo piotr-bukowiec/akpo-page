@@ -1,12 +1,11 @@
 import { DownloadIcon, FileTextIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AppImage } from "@/components/shared/app-image";
-import type { ImagePath } from "@/data/images.generated";
+import Image, { type StaticImageData } from "next/image";
 
 type CatalogCardProps = {
   title: string;
   description: string;
-  cover: ImagePath;
+  cover: StaticImageData;
   coverAlt: string;
   href: string;
   /** e.g. "PDF · 1.2 MB" */
@@ -22,10 +21,11 @@ export function CatalogCard(props: CatalogCardProps) {
     <article className="flex items-start gap-4 overflow-hidden rounded-xl border bg-card p-3 sm:items-center sm:gap-0 sm:p-0">
       {/* Keep the cover's own landscape ratio so its printed title is never cropped */}
       <div className="relative aspect-[1.41] w-28 shrink-0 overflow-hidden rounded-md shadow-sm sm:m-5 sm:mr-0 sm:w-56 sm:rounded-lg sm:shadow-md xl:w-64">
-        <AppImage
+        <Image
           src={props.cover}
           alt={props.coverAlt}
           fill
+          placeholder="blur"
           sizes="(min-width: 1280px) 256px, (min-width: 640px) 224px, 112px"
           className="object-cover"
         />

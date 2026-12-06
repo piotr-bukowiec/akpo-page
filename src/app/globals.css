@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Layered, so Tailwind utilities can override it */
+@import "yet-another-react-lightbox/styles.css" layer(components);
 
 @custom-variant dark (&:is(.dark *));
 /* Devices with a real hover (mouse/trackpad) vs. touch-only devices */
@@ -142,4 +144,14 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/* Lightbox (yet-another-react-lightbox): dimmed, blurred page behind; colours from the theme */
+.akpo-lightbox {
+  --yarl__color_backdrop: color-mix(in oklch, var(--background) 82%, transparent);
+  --yarl__portal_zindex: 50;
+  color: var(--foreground);
+}
+.akpo-lightbox .yarl__container {
+  backdrop-filter: blur(12px);
 }

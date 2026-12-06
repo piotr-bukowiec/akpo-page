@@ -13,7 +13,7 @@ export function StructuredData() {
     description: t("description"),
     url: localeUrl(locale),
     image: new URL("/images/og.jpg", localeUrl(locale)).toString(),
-    telephone: company.primary.phone.e164,
+    telephone: company.primary.phone.number,
     email: company.primary.email,
     foundingDate: String(company.foundedYear),
     taxID: company.registry.nip,

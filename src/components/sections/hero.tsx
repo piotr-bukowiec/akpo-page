@@ -1,7 +1,8 @@
 import { ArrowRightIcon, AwardIcon, CogIcon, FactoryIcon, PencilRulerIcon, TruckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { AppImage } from "@/components/shared/app-image";
+import Image from "next/image";
+import heroImage from "@/assets/images/hero/hero.webp";
 
 const highlights = [
   { key: "experience", icon: AwardIcon },
@@ -21,11 +22,14 @@ export function Hero() {
       // Always on a dark photo: the hero uses the dark theme's tokens in both themes (gold accent, light text)
       className="dark relative isolate overflow-hidden bg-background text-foreground"
     >
-      <AppImage
-        src="/images/hero/hero.webp"
+      <Image
+        src={heroImage}
         alt={t("imageAlt")}
         fill
         preload
+        // LCP element: fetch before other images (preload alone requests it at low priority)
+        fetchPriority="high"
+        placeholder="blur"
         sizes="100vw"
         className="-z-20 object-cover object-[70%_center]"
       />
@@ -52,7 +56,7 @@ export function Hero() {
                 <ArrowRightIcon aria-hidden />
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
+            <Button asChild size="lg" variant="outline-primary" className="h-12 px-6 text-base">
               <a href="#contact">{t("ctaContact")}</a>
             </Button>
           </div>

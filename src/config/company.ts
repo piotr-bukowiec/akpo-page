@@ -8,13 +8,11 @@ import type { Locale } from "@/i18n/routing";
  */
 
 export type Phone = {
-  /** As displayed, e.g. "+48 12 271 52 23". */
-  display: string;
-  /** E.164 without spaces, used for tel: links. */
-  e164: string;
+  /** E.164, e.g. "+48122715223". Display format, tel: link and mobile/landline are derived from it
+   *  (src/lib/phone.ts). */
+  number: string;
   /** Internal extension (dialled after a pause). */
   ext?: string;
-  kind: "landline" | "mobile";
 };
 
 export type CountryCode = "pl" | "fr";
@@ -36,8 +34,7 @@ export type SocialProfile = {
   url: string;
 };
 
-const HQ = "+48 12 271 52 23";
-const HQ_E164 = "+48122715223";
+const HQ = "+48122715223";
 
 export const company = {
   brandName: "AKPO",
@@ -67,7 +64,7 @@ export const company = {
 
   /** Main contact used in the hero, metadata and structured data. */
   primary: {
-    phone: { display: HQ, e164: HQ_E164, kind: "landline" } satisfies Phone,
+    phone: { number: HQ } satisfies Phone,
     email: "biuro@akpo.com.pl",
   },
 
@@ -77,11 +74,11 @@ export const company = {
       country: "pl",
       markets: ["pl", "en", "de"],
       phones: [
-        { display: HQ, e164: HQ_E164, ext: "22", kind: "landline" },
-        { display: "+48 12 44 29 301", e164: "+48124429301", kind: "landline" },
-        { display: "+48 501 698 180", e164: "+48501698180", kind: "mobile" },
-        { display: "+48 504 777 864", e164: "+48504777864", kind: "mobile" },
-        { display: "+48 515 490 551", e164: "+48515490551", kind: "mobile" },
+        { number: HQ, ext: "22" },
+        { number: "+48124429301" },
+        { number: "+48501698180" },
+        { number: "+48504777864" },
+        { number: "+48515490551" },
       ],
       emails: ["biuro@akpo.com.pl"],
     },
@@ -90,33 +87,30 @@ export const company = {
       country: "fr",
       markets: ["fr"],
       phones: [
-        { display: "+33 6 74 22 32 95", e164: "+33674223295", kind: "mobile" },
-        { display: HQ, e164: HQ_E164, ext: "39", kind: "landline" },
-        { display: HQ, e164: HQ_E164, ext: "32", kind: "landline" },
-        { display: "+48 501 467 678", e164: "+48501467678", kind: "mobile" },
-        { display: "+48 512 055 865", e164: "+48512055865", kind: "mobile" },
+        { number: "+33674223295" },
+        { number: HQ, ext: "39" },
+        { number: HQ, ext: "32" },
+        { number: "+48501467678" },
+        { number: "+48512055865" },
       ],
       emails: ["devis@akpo.fr"],
     },
     {
       id: "quotes",
       phones: [
-        { display: HQ, e164: HQ_E164, ext: "36", kind: "landline" },
-        { display: HQ, e164: HQ_E164, ext: "24", kind: "landline" },
+        { number: HQ, ext: "36" },
+        { number: HQ, ext: "24" },
       ],
       emails: ["oferty@akpo.com.pl"],
     },
     {
       id: "technical",
-      phones: [{ display: HQ, e164: HQ_E164, ext: "24", kind: "landline" }],
+      phones: [{ number: HQ, ext: "24" }],
       emails: ["biuro@akpo.com.pl"],
     },
     {
       id: "shading",
-      phones: [
-        { display: "+48 798 613 338", e164: "+48798613338", kind: "mobile" },
-        { display: HQ, e164: HQ_E164, ext: "35", kind: "landline" },
-      ],
+      phones: [{ number: "+48798613338" }, { number: HQ, ext: "35" }],
       emails: ["rolety@akpo.com.pl"],
     },
     {
@@ -127,7 +121,7 @@ export const company = {
     {
       id: "accounting",
       // The legacy site listed a personal mailbox here; it is intentionally not published.
-      phones: [{ display: HQ, e164: HQ_E164, ext: "23", kind: "landline" }],
+      phones: [{ number: HQ, ext: "23" }],
       emails: [],
     },
   ] satisfies ContactGroup[] as ContactGroup[],
@@ -138,11 +132,6 @@ export const company = {
     { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/company/akpo/" },
   ] satisfies SocialProfile[] as SocialProfile[],
 } as const;
-
-export function telHref(phone: Phone): string {
-  // "," = pause before dialling the extension (supported by mobile and VoIP dialers)
-  return `tel:${phone.e164}${phone.ext ? `,${phone.ext}` : ""}`;
-}
 
 /** Country tiles matching the locale first, then the rest in config order. */
 export function contactsForLocale(locale: Locale): { group: ContactGroup; highlighted: boolean }[] {

@@ -1,6 +1,9 @@
 import type { Locale } from "@/i18n/routing";
 import type { Messages } from "next-intl";
-import type { ImagePath } from "./images.generated";
+import type { StaticImageData } from "next/image";
+import doorsFrCover from "@/assets/images/catalogs/doors-fr.webp";
+import doorsPlCover from "@/assets/images/catalogs/doors-pl.webp";
+import shadingCover from "@/assets/images/catalogs/shading.webp";
 
 /**
  * Downloadable catalogues. Files live in public/catalogs/ and are served
@@ -13,7 +16,7 @@ import type { ImagePath } from "./images.generated";
 export type CatalogFile = {
   href: `/catalogs/${string}.pdf`;
   languages: Locale[];
-  cover: ImagePath;
+  cover: StaticImageData;
 };
 
 export type Catalog = {
@@ -25,17 +28,17 @@ export type Catalog = {
 const doorsPl: CatalogFile = {
   href: "/catalogs/katalog-drzwi-pl.pdf",
   languages: ["pl"],
-  cover: "/images/catalogs/doors-pl.webp",
+  cover: doorsPlCover,
 };
 const doorsFr: CatalogFile = {
   href: "/catalogs/catalogue-portes-fr.pdf",
   languages: ["fr"],
-  cover: "/images/catalogs/doors-fr.webp",
+  cover: doorsFrCover,
 };
 const shading: CatalogFile = {
   href: "/catalogs/katalog-oslony-przeciwsloneczne-pl-fr.pdf",
   languages: ["pl", "fr"],
-  cover: "/images/catalogs/shading.webp",
+  cover: shadingCover,
 };
 
 export const catalogs: Catalog[] = [

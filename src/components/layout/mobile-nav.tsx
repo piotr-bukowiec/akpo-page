@@ -6,18 +6,20 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { sections, type SectionId } from "@/config/site";
+import { sections } from "@/config/site";
 import { scrollToSection, useActiveSection } from "@/hooks/use-active-section";
 
 export function MobileNav() {
   const t = useTranslations();
   const active = useActiveSection(sections);
   const [open, setOpen] = useState(false);
-  // Section to scroll to once the Sheet has fully closed
-  const pendingTarget = useRef<SectionId | null>(null);
+  // Set when the menu closes because a link was chosen (focus then stays with the target section)
+  const navigated = useRef(false);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    // Non-modal: no scroll lock, so a link closes the menu and the smooth scroll starts on the same tap.
+    // Escape, a click outside and the close button still close it; Tab moves through it normally.
+    <Sheet open={open} onOpenChange={setOpen} modal={false}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("common.openMenu")}>
           <MenuIcon aria-hidden className="size-5" />
@@ -27,13 +29,10 @@ export function MobileNav() {
         side="right"
         closeLabel={t("common.close")}
         className="w-[min(20rem,85vw)]"
-        // Fires after the exit animation, when Radix has released its scroll lock: safe to scroll now.
         onCloseAutoFocus={(event) => {
-          const id = pendingTarget.current;
-          if (!id) return; // closed without choosing a link: let focus return to the hamburger
-          pendingTarget.current = null;
-          event.preventDefault(); // returning focus to the hamburger would cancel the smooth scroll
-          scrollToSection(id);
+          if (!navigated.current) return; // closed without choosing a link: focus returns to the hamburger
+          navigated.current = false;
+          event.preventDefault(); // returning focus to the hamburger would interrupt the smooth scroll
         }}
       >
         <SheetHeader>
@@ -48,10 +47,10 @@ export function MobileNav() {
                   href={`#${id}`}
                   aria-current={active === id ? "location" : undefined}
                   onClick={(event) => {
-                    // Defer the jump: scrolling now would run under the scroll lock and get cut off
                     event.preventDefault();
-                    pendingTarget.current = id;
+                    navigated.current = true;
                     setOpen(false);
+                    scrollToSection(id);
                   }}
                   className="block rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground aria-[current]:bg-accent aria-[current]:text-accent-foreground"
                 >

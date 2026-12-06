@@ -1,12 +1,17 @@
 import { CylinderIcon, FileTextIcon, LayersIcon, MailIcon, PaintRollerIcon, ZapIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppImage } from "@/components/shared/app-image";
+import Image from "next/image";
+import cnc1 from "@/assets/images/cnc/cnc-1.webp";
+import cnc2 from "@/assets/images/cnc/cnc-2.webp";
+import cnc3 from "@/assets/images/cnc/cnc-3.webp";
+import cnc4 from "@/assets/images/cnc/cnc-4.webp";
+import cnc5 from "@/assets/images/cnc/cnc-5.webp";
+import cnc6 from "@/assets/images/cnc/cnc-6.webp";
 import { CopyButton } from "@/components/shared/copy-button";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { company } from "@/config/company";
-import { LightboxGroup, LightboxTrigger } from "@/components/shared/lightbox";
-import { imageMeta, type ImagePath } from "@/data/images.generated";
+import { LightboxGroup, LightboxTrigger, type LightboxSlide } from "@/components/shared/lightbox";
 import { linkClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +24,14 @@ const capabilities = [
 
 const applications = ["facades", "glass", "ventilated", "windows", "architectural", "steel", "special"] as const;
 const quoteItems = ["documentation", "drawing", "material", "quantity"] as const;
-const images = ["cnc1", "cnc2", "cnc3", "cnc4", "cnc5", "cnc6"] as const;
+const images = [
+  { key: "cnc1", image: cnc1 },
+  { key: "cnc2", image: cnc2 },
+  { key: "cnc3", image: cnc3 },
+  { key: "cnc4", image: cnc4 },
+  { key: "cnc5", image: cnc5 },
+  { key: "cnc6", image: cnc6 },
+] as const;
 const fileFormats = "PDF, DXF, DWG";
 
 export function Cnc() {
@@ -29,16 +41,12 @@ export function Cnc() {
   const emails = company.contacts.find((g) => g.id === "cnc")?.emails ?? [];
 
   // Texts are resolved on the server; the client lightbox only receives strings.
-  const slides = images.map((key, i) => {
-    const src = `/images/cnc/cnc-${i + 1}.webp` as ImagePath;
-    return {
-      ...imageMeta[src],
-      src,
-      alt: t(`images.${key}`),
-      title: t("title"),
-      counter: tl("counter", { current: i + 1, total: images.length }),
-    };
-  });
+  const slides: LightboxSlide[] = images.map(({ key, image }, i) => ({
+    image,
+    alt: t(`images.${key}`),
+    title: t("title"),
+    counter: tl("counter", { current: i + 1, total: images.length }),
+  }));
   const lightboxLabels = { region: t("title"), previous: tl("previous"), next: tl("next"), close: tc("close") };
 
   return (
@@ -110,17 +118,19 @@ export function Cnc() {
       <LightboxGroup slides={slides} labels={lightboxLabels}>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {slides.map((slide, i) => (
-            <li key={slide.src}>
+            <li key={slide.image.src}>
               <LightboxTrigger
                 index={i}
                 label={tl("enlarge", { alt: slide.alt })}
                 className="aspect-[1200/628] w-full overflow-hidden rounded-lg"
               >
-                <AppImage
-                  src={slide.src}
+                <Image
+                  src={slide.image}
                   alt={slide.alt}
                   fill
-                  sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
+                  placeholder="blur"
+                  // 2 / 3 / 6 columns with 0.75rem gaps inside the padded 80rem container
+                  sizes="(min-width: 1280px) 193px, (min-width: 1024px) calc((100vw - 124px) / 6), (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 44px) / 2)"
                   className="object-cover"
                 />
               </LightboxTrigger>

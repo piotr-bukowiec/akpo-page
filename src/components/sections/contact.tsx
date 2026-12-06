@@ -18,7 +18,8 @@ import { Flag } from "@/components/shared/flag";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { SocialLinks } from "@/components/shared/social-links";
-import { company, contactsForLocale, telHref, type ContactGroup } from "@/config/company";
+import { company, contactsForLocale, type ContactGroup } from "@/config/company";
+import { formatPhone } from "@/lib/phone";
 import { linkClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { ContactCard } from "./contact-card";
@@ -43,18 +44,19 @@ function ContactDetails({ group }: { group: ContactGroup }) {
       {group.phones.length > 0 && (
         <ul aria-label={t("contact.phones")}>
           {group.phones.map((phone) => {
-            const Icon = phone.kind === "mobile" ? SmartphoneIcon : PhoneIcon;
+            const { display, href, kind } = formatPhone(phone);
+            const Icon = kind === "mobile" ? SmartphoneIcon : PhoneIcon;
             const ext = phone.ext ? t("common.ext", { ext: phone.ext }) : undefined;
             return (
-              <li key={`${phone.e164}-${phone.ext ?? ""}`} className={rowClass}>
-                <a href={telHref(phone)} className={cn(linkClass, "inline-flex items-center gap-2 tabular-nums")}>
+              <li key={href} className={rowClass}>
+                <a href={href} className={cn(linkClass, "inline-flex items-center gap-2 tabular-nums")}>
                   <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                   <span>
-                    {phone.display}
+                    {display}
                     {ext && <span className="text-muted-foreground"> {ext}</span>}
                   </span>
                 </a>
-                <CopyButton value={ext ? `${phone.display} ${ext}` : phone.display} className="-my-1" />
+                <CopyButton value={ext ? `${display} ${ext}` : display} className="-my-1" />
               </li>
             );
           })}

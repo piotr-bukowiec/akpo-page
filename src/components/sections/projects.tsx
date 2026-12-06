@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
-import { imageMeta } from "@/data/images.generated";
 import { projects } from "@/data/projects";
 import { Gallery, type GallerySlide } from "./gallery";
 
@@ -14,8 +13,7 @@ export function Projects() {
   // Texts are resolved on the server; the client gallery only receives strings.
   const slides: GallerySlide[] = projects.flatMap((project) =>
     project.images.map((image, i) => ({
-      ...imageMeta[image.src],
-      src: image.src,
+      image: image.src,
       alt: tp(image.altKey),
       title: tp(project.titleKey),
       description: project.descriptionKey ? tp(project.descriptionKey) : undefined,

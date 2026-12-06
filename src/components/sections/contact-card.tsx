@@ -44,9 +44,11 @@ export function ContactCard({
             // mid-card), scaled up so the blurred edges stay outside, and faded out towards the top.
             "pointer-events-none absolute inset-0 -z-10 scale-125 [mask-image:linear-gradient(to_top,black,transparent)] bg-size-[100%_100%] opacity-0 blur-2xl",
             "translate-y-3 transition-[opacity,translate] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
-            "group-focus-within:translate-y-0 group-focus-within:opacity-[0.16] can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-[0.16] dark:can-hover:group-hover:opacity-[0.15]",
+            "group-focus-within:translate-y-0 group-focus-within:opacity-[0.16] can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-[0.16]",
+            // Dark cards swallow the colours: stronger there (the mask keeps the text area light)
+            "dark:group-focus-within:opacity-[0.28] dark:can-hover:group-hover:opacity-[0.28]",
             // Touch devices have no hover: show it subtly on the highlighted tile only.
-            highlighted && "no-hover:translate-y-0 no-hover:opacity-[0.12]",
+            highlighted && "no-hover:translate-y-0 no-hover:opacity-[0.12] dark:no-hover:opacity-[0.24]",
           )}
         />
       )}

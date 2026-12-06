@@ -1,7 +1,7 @@
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AppImage } from "@/components/shared/app-image";
+import { SlideImage } from "@/components/shared/slide-image";
 import type { Service } from "@/data/services";
 import { linkClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -20,14 +20,17 @@ export function ServiceCard({ service, featured = false }: { service: Service; f
       )}
     >
       <div className={cn("relative aspect-[2/1] overflow-hidden", featured && "lg:aspect-auto lg:h-full")}>
-        <AppImage
+        <SlideImage
           src={service.image}
           alt={tk(`${key}.imageAlt`)}
           fill
+          placeholder="blur"
+          // < md: carousel slide (72% / 60% of the screen); md: 2-column grid (featured spans both);
+          // lg: 3 columns (featured: half of a 2-column span), container max 80rem
           sizes={
             featured
-              ? "(min-width: 1024px) 40vw, (min-width: 640px) 100vw, 100vw"
-              : "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              ? "(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 768px) 94vw, (min-width: 640px) 60vw, 72vw"
+              : "(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, (min-width: 640px) 60vw, 72vw"
           }
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />

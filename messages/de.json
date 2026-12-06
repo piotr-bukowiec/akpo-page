@@ -27,14 +27,15 @@
       "previous": "Vorheriges Foto",
       "next": "Nächstes Foto",
       "enlarge": "Foto vergrößern: {alt}",
-      "counter": "Foto {current} von {total}"
+      "counter": "Foto {current} / {total}"
     },
     "copy": {
       "tooltip": "Kopieren",
       "label": "Kopieren: {value}",
       "done": "Kopiert",
       "announce": "Kopiert: {value}"
-    }
+    },
+    "backToTop": "Nach oben"
   },
   "languages": {
     "pl": "Polski",

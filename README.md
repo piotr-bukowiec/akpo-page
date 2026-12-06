@@ -2,7 +2,7 @@
 
 Single-page business-card site in four languages (pl, fr, en, de).
 
-**Stack:** Next.js 16 (App Router, Cache Components, standalone output) · TypeScript (strict) · bun · Tailwind CSS 4 · shadcn/ui (Radix) · next-intl · next-themes · lucide-react · react-icons · flag-icons · sharp.
+**Stack:** Next.js 16 (App Router, Cache Components, standalone output) · TypeScript (strict) · bun · Tailwind CSS 4 · shadcn/ui (Radix) · next-intl · next-themes · Embla · yet-another-react-lightbox · motion · usehooks-ts · libphonenumber-js · lucide-react · react-icons · flag-icons · sharp.
 
 > ⚠️ **Translations need native review.** `messages/pl.json` is the source of truth. The **fr, en and de** texts are initial translations prepared from Polish and **must be reviewed by native speakers** before going live. Taglines are intentionally different per language (`hero.eyebrow`, `hero.title`).
 
@@ -28,13 +28,13 @@ No public domain or URL is hard-coded; everything deployment-specific comes from
 
 Useful scripts:
 
-| Command                                                 | What it does                                                            |
-| ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `bun run build` / `bun run start`                       | Production build / server                                               |
-| `bun run lint` · `bun run typecheck` · `bun run format` | ESLint · TypeScript · Prettier                                          |
-| `bun run i18n:check`                                    | Verifies fr/en/de have exactly the same keys as pl                      |
-| `bun run images`                                        | Regenerates `public/images/*` from the scraped legacy sites (see below) |
-| `bun run catalogs:placeholders`                         | Re-creates the placeholder PDFs in `public/catalogs/`                   |
+| Command                                                 | What it does                                                                |
+| ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `bun run build` / `bun run start`                       | Production build / server                                                   |
+| `bun run lint` · `bun run typecheck` · `bun run format` | ESLint · TypeScript · Prettier                                              |
+| `bun run i18n:check`                                    | Verifies fr/en/de have exactly the same keys as pl                          |
+| `bun run images`                                        | Regenerates `src/assets/images/*` from the scraped legacy sites (see below) |
+| `bun run catalogs:placeholders`                         | Re-creates the placeholder PDFs in `public/catalogs/`                       |
 
 ## Docker
 
@@ -73,11 +73,13 @@ Legal name and form, address, NIP/REGON/KRS, share capital, Google Maps link, so
 
 NIP and REGON come from the old website.
 
+**Phone numbers** are entered once, in E.164 (`{ number: "+48122715223", ext: "22" }`). The displayed format, the `tel:` link (`tel:+48122715223,22` – the comma makes the phone dial the extension after a pause) and the mobile/landline icon are derived from it with libphonenumber-js (`src/lib/phone.ts`).
+
 **Contact tiles** – each group's label is in `messages/*.json → contact.groups.<id>`. Country tiles (`country: "pl" | "fr"`) are ordered and highlighted by `markets`: on `/fr` the France tile comes first with an accent, on `/pl`, `/en`, `/de` the Polish head office does.
 
 ### Projects – `src/data/projects.ts`
 
-Each project: `{ id, images: [{ src, altKey }], titleKey, descriptionKey? }`. Texts live in `messages/*.json → projects.<id>` (`title`, `alt1…`, optional `description`). To rename a project edit only `projects.<id>.title`. To add a description, add `projects.<id>.description` in every locale and set `descriptionKey: "<id>.description"`.
+Each project: `{ id, images: [{ src, altKey }], titleKey, descriptionKey? }`, where `src` is an image imported from `src/assets/images/projects/`. Texts live in `messages/*.json → projects.<id>` (`title`, `alt1…`, optional `description`). To rename a project edit only `projects.<id>.title`. To add a description, add `projects.<id>.description` in every locale and set `descriptionKey: "<id>.description"`.
 
 Titles are currently placeholders (“Realizacja 1…5”).
 
@@ -87,13 +89,13 @@ PDFs are served statically from `public/catalogs/`. The files there now are **sm
 
 ### Partners – `src/data/partners.ts`
 
-Name, website and logo. Logos are shown in grayscale and switch to colour on hover; in dark mode they are inverted until hovered. **Hydro** (formerly Sapa) has no logo yet and is shown as a text wordmark – add `public/images/partners/hydro.webp` and set `logo` to show it.
+Name, website and logo. Logos are shown in grayscale and switch to colour on hover; in dark mode they are inverted until hovered. **Hydro** (formerly Sapa) has no logo yet and is shown as a text wordmark – add `src/assets/images/partners/hydro.webp`, import it in `partners.ts` and set `logo` to show it.
 
 ### Images
 
-Images live in `public/images/` (webp) and are rendered with `next/image` (AVIF/WebP, responsive `sizes`, blur placeholders). Intrinsic sizes and blur placeholders are listed in `src/data/images.generated.ts`, produced by `scripts/prepare-images.ts`.
+Content images live in `src/assets/images/` (webp) and are **imported** in code (`import hero from "@/assets/images/hero/hero.webp"`), then rendered with `next/image` (AVIF/WebP, responsive `sizes`). Static imports give hashed URLs cached for a year (`immutable`), intrinsic sizes and blur placeholders automatically, and a missing file fails the build instead of showing a broken image. Only files that must keep a fixed URL stay in `public/` (`images/og.jpg`, `flags/`, `catalogs/`).
 
-- To **add a new image**: put it in `public/images/…`, add an entry to the `jobs` list in `scripts/prepare-images.ts` (or add its entry to `images.generated.ts`), then run `bun run images`.
+- To **add a new image**: put it in `src/assets/images/…` (or add an entry to the `jobs` list in `scripts/prepare-images.ts` and run `bun run images`), then import it where it is used.
 - The script reads the scraped legacy sites (`site-pl/`, `site-fr/`). They are only needed to regenerate images and are excluded from the Docker build.
 
 ---
@@ -125,18 +127,19 @@ Images live in `public/images/` (webp) and are rendered with `next/image` (AVIF/
 
 ```
 messages/                 pl.json (source of truth), fr.json, en.json, de.json
-public/images/            optimised webp images (generated)
+src/assets/images/        optimised webp content images (generated, statically imported)
+public/images/og.jpg      Open Graph image (fixed URL)
 public/catalogs/          downloadable PDFs
 public/flags/             flag SVGs (from flag-icons)
 scripts/                  image pipeline, placeholder PDFs, i18n key check
-src/app/[locale]/         root layout, page, loading skeleton, not-found
+src/app/[locale]/         root layout, page, not-found
 src/app/sitemap.ts, robots.ts
 src/components/ui/        shadcn/ui primitives
-src/components/shared/    Section, SectionHeader, AppImage, Logo, Flag, SocialLinks …
+src/components/shared/    Section, SectionHeader, Lightbox, CopyButton, Logo, Flag, SocialLinks …
 src/components/layout/    Navbar, LanguageSwitcher, ThemeToggle, MobileNav, Footer
 src/components/sections/  Hero, About, Offer/ServiceCard, Cnc, Process, Projects/Gallery, Catalogs, Contact/ContactCard
 src/config/               company.ts, domains.ts, site.ts
-src/data/                 projects.ts, services.ts, catalogs.ts, partners.ts, images.generated.ts
+src/data/                 projects.ts, services.ts, catalogs.ts, partners.ts
 src/i18n/                 routing, navigation, request config
 src/proxy.ts              domain + locale detection
 ```

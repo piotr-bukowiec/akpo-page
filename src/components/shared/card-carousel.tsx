@@ -1,7 +1,8 @@
 "use client";
 
+import { useInView, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { Children, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Children, createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -22,18 +23,47 @@ const TWEEN_FACTOR_BASE = 1;
 
 const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
 
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-function subscribeReducedMotion(onChange: () => void) {
-  const mql = window.matchMedia(reducedMotionQuery);
-  mql.addEventListener("change", onChange);
-  return () => mql.removeEventListener("change", onChange);
+/** Slides this far from the selected one (each side, wrapping) load eagerly, so swiping never shows a blur. */
+const EAGER_NEIGHBOURS = 2;
+
+const SlideLoadingContext = createContext<"eager" | "lazy" | undefined>(undefined);
+
+/**
+ * `loading` for an image inside a CardCarousel slide: "eager" for the selected slide, its neighbours and
+ * slides in view, "lazy" for the rest; undefined outside a carousel (keep next/image's default).
+ */
+export function useSlideLoading() {
+  return use(SlideLoadingContext);
 }
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(reducedMotionQuery).matches,
-    () => false,
-  );
+
+/**
+ * Indexes of slides whose images should load now. Starts once the carousel comes within half a viewport
+ * of the screen (so below-the-fold carousels don't compete with the hero image, and a hidden carousel –
+ * the mobile-only offer carousel on desktop – never loads), then grows on Embla's select/slidesInView
+ * events and never shrinks (an image that started loading stays).
+ */
+function useEagerSlides(api: CarouselApi, nearViewport: boolean) {
+  const [eager, setEager] = useState<ReadonlySet<number>>(new Set());
+
+  useEffect(() => {
+    if (!api || !nearViewport) return;
+    const update = () => {
+      const count = api.slideNodes().length;
+      const selected = api.selectedScrollSnap();
+      const wanted = [...api.slidesInView()];
+      for (let d = -EAGER_NEIGHBOURS; d <= EAGER_NEIGHBOURS; d++) wanted.push((selected + d + count) % count);
+      setEager((prev) => (wanted.every((i) => prev.has(i)) ? prev : new Set([...prev, ...wanted])));
+    };
+    // Initial sync in a frame callback (no synchronous setState in the effect body)
+    const frame = requestAnimationFrame(update);
+    api.on("select", update).on("slidesInView", update).on("reInit", update).on("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      api.off("select", update).off("slidesInView", update).off("reInit", update).off("resize", update);
+    };
+  }, [api, nearViewport]);
+
+  return eager;
 }
 
 /**
@@ -165,7 +195,7 @@ function CarouselDots() {
 
 function TweenController() {
   const { api } = useCarousel();
-  useTweenScale(api, !usePrefersReducedMotion());
+  useTweenScale(api, !useReducedMotion());
   return null;
 }
 
@@ -218,11 +248,23 @@ export function CardCarousel({ children, variant = "cards", captions, label, set
   const t = useTranslations("common");
   const items = Children.toArray(children);
   const v = variants[variant];
+  const [api, setOwnApi] = useState<CarouselApi>();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const nearViewport = useInView(rootRef, { once: true, margin: "50% 0px" });
+  const eager = useEagerSlides(api, nearViewport);
+  const handleApi = useCallback(
+    (next: CarouselApi) => {
+      setOwnApi(next);
+      setApi?.(next);
+    },
+    [setApi],
+  );
 
   return (
     <Carousel
+      ref={rootRef}
       opts={{ loop: true, align: "center" }}
-      setApi={setApi}
+      setApi={handleApi}
       aria-label={label}
       className={cn("-mx-4 sm:-mx-6 lg:-mx-8", className)}
     >
@@ -237,7 +279,9 @@ export function CardCarousel({ children, variant = "cards", captions, label, set
             >
               {/* Tween target (scale/opacity), see useTweenScale */}
               <div className="h-full will-change-transform">
-                <div className={cn(slideFrameClass, v.frame)}>{child}</div>
+                <SlideLoadingContext value={eager.has(i) ? "eager" : "lazy"}>
+                  <div className={cn(slideFrameClass, v.frame)}>{child}</div>
+                </SlideLoadingContext>
                 {variant === "media" && captions?.[i] && (
                   <div className="flex h-9 items-end justify-between gap-3 text-sm">{captions[i]}</div>
                 )}

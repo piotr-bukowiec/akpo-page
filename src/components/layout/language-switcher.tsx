@@ -38,7 +38,16 @@ export function LanguageSwitcher() {
         {locales.map((l) => (
           <DropdownMenuItem key={l} asChild className="gap-3">
             {/* Single-page site: every locale has one page. Prefetched (incl. locale-specific content) so switching is instant. */}
-            <Link href="/" locale={l} prefetch lang={l} hrefLang={l} aria-current={l === locale ? "true" : undefined}>
+            <Link
+              href="/"
+              locale={l}
+              prefetch
+              // Same page in another language: stay where the reader is
+              scroll={false}
+              lang={l}
+              hrefLang={l}
+              aria-current={l === locale ? "true" : undefined}
+            >
               <Flag code={flagFor[l]} />
               <span className={l === locale ? "font-semibold" : undefined}>{t(`languages.${l}`)}</span>
             </Link>

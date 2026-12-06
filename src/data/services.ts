@@ -1,12 +1,19 @@
 import type { Messages } from "next-intl";
-import type { ImagePath } from "./images.generated";
+import type { StaticImageData } from "next/image";
+import aluminium from "@/assets/images/services/aluminium.webp";
+import facades from "@/assets/images/services/facades.webp";
+import glass from "@/assets/images/services/glass.webp";
+import shading from "@/assets/images/services/shading.webp";
+import gates from "@/assets/images/services/gates.webp";
+import insectScreens from "@/assets/images/services/insect-screens.webp";
+import doors from "@/assets/images/services/doors.webp";
 
 type Items = Messages["offer"]["items"];
 type ServiceId = keyof Items;
 
 export type Service<Id extends ServiceId = ServiceId> = {
   id: Id;
-  image: ImagePath;
+  image: StaticImageData;
   /** Feature keys under offer.items.<id>.features, in display order. */
   features: (keyof Items[Id]["features"])[];
   /** Optional link to a catalogue in the downloads section. */
@@ -20,38 +27,38 @@ function service<Id extends ServiceId>(s: Service<Id>): Service {
 export const services: Service[] = [
   service({
     id: "aluminium",
-    image: "/images/services/aluminium.webp",
+    image: aluminium,
     features: ["windowsDoors", "sliding", "fireRated", "facades", "winterGardens", "additional"],
   }),
   service({
     id: "facades",
-    image: "/images/services/facades.webp",
+    image: facades,
     features: ["composite", "hpl", "fibreCement", "rockpanel", "fabrication"],
   }),
   service({
     id: "glass",
-    image: "/images/services/glass.webp",
+    image: glass,
     features: ["structures", "balustrades", "canopies"],
   }),
   service({
     id: "shading",
-    image: "/images/services/shading.webp",
+    image: shading,
     features: ["rollerShutters", "blinds", "screens", "insectScreen"],
     catalog: true,
   }),
   service({
     id: "gates",
-    image: "/images/services/gates.webp",
+    image: gates,
     features: ["sectional", "upAndOver", "sideHinged", "industrial", "roller"],
   }),
   service({
     id: "insectScreens",
-    image: "/images/services/insect-screens.webp",
+    image: insectScreens,
     features: ["windows", "integrated"],
   }),
   service({
     id: "doors",
-    image: "/images/services/doors.webp",
+    image: doors,
     features: ["classic", "standard", "panels"],
     catalog: true,
   }),

@@ -2,7 +2,8 @@
 
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useCopyToClipboard, useMediaQuery, useTimeout } from "usehooks-ts";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
@@ -11,27 +12,24 @@ const RESET_MS = 1800;
 /**
  * Inline "copy to clipboard" button for pointer devices. Place it right after the text it copies,
  * inside a row marked with `group/copy`: it keeps its space but stays invisible (opacity 0) until
- * the row is hovered or focused, and is not rendered at all on touch-only devices (hover: none).
- * After a click the icon turns into a check and the tooltip says "Copied" for ~2 s.
+ * the row is hovered or has keyboard focus. Not rendered on touch-only devices. After a click the
+ * icon turns into a check and the tooltip says "Copied" for ~2 s.
  */
 export function CopyButton({ value, className }: { value: string; className?: string }) {
   const t = useTranslations("common.copy");
+  // Rendered on the server (space reserved, invisible); removed after hydration on touch-only devices
+  const canHover = useMediaQuery("(hover: hover)", { defaultValue: true, initializeWithValue: false });
+  const [, copyToClipboard] = useCopyToClipboard();
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useTimeout(() => setCopied(false), copied ? RESET_MS : null);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  if (!canHover) return null;
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      return; // permission denied / insecure context: leave the button as it was
-    }
+    if (!(await copyToClipboard(value))) return; // permission denied / insecure context: leave as it was
     setCopied(true);
     setOpen(true); // Radix closes the tooltip on click; reopen it to show "Copied"
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), RESET_MS);
   }
 
   return (
@@ -45,11 +43,9 @@ export function CopyButton({ value, className }: { value: string; className?: st
             aria-label={t("label", { value })}
             className={cn(
               "inline-flex size-7 shrink-0 items-center justify-center rounded-md align-middle text-muted-foreground transition-[opacity,color,background-color] hover:bg-muted hover:text-foreground",
-              // Touch: no copy button (long-press selects the text instead)
-              "no-hover:hidden",
-              // Pointer: space reserved; shown while the row is hovered or has keyboard focus (not after a
-              // mouse click on the link, which would leave a second button visible)
-              "opacity-0 group-has-focus-visible/copy:opacity-100 [@media(hover:hover)]:group-hover/copy:opacity-100",
+              // Space reserved; shown while the row is hovered or has keyboard focus (not after a mouse
+              // click on the link, which would leave a second button visible)
+              "opacity-0 group-hover/copy:opacity-100 group-has-focus-visible/copy:opacity-100",
               copied && "text-success hover:text-success",
               className,
             )}
