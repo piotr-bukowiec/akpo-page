@@ -32,20 +32,21 @@ export function Cnc() {
         className="max-w-4xl"
       />
 
+      {/* lg: row 1 = capabilities 2×2 | quote card (stretched to the grid's height), row 2 = applications */}
       <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-        <div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {capabilities.map(({ key, icon: Icon }) => (
-              <li key={key} className="rounded-xl border bg-card p-5">
-                <span className="mb-4 inline-flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Icon aria-hidden className="size-5" />
-                </span>
-                <h3 className="text-lg font-bold">{t(`capabilities.${key}.title`)}</h3>
-                <p className="mt-2 text-sm text-pretty text-muted-foreground">{t(`capabilities.${key}.description`)}</p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-8 mb-3 text-sm font-semibold">{t("applicationsTitle")}</h3>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-start-1 lg:row-start-1">
+          {capabilities.map(({ key, icon: Icon }) => (
+            <li key={key} className="rounded-xl border bg-card p-5">
+              <span className="mb-4 inline-flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Icon aria-hidden className="size-5" />
+              </span>
+              <h3 className="text-lg font-bold">{t(`capabilities.${key}.title`)}</h3>
+              <p className="mt-2 text-sm text-pretty text-muted-foreground">{t(`capabilities.${key}.description`)}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="lg:col-start-1 lg:row-start-2">
+          <h3 className="mb-3 text-sm font-semibold">{t("applicationsTitle")}</h3>
           <ul className="flex flex-wrap gap-2">
             {applications.map((key) => (
               <li key={key} className="rounded-full border bg-surface px-3 py-1 text-sm">
@@ -57,7 +58,7 @@ export function Cnc() {
 
         <aside
           aria-labelledby="cnc-quote-title"
-          className="h-fit rounded-xl border-2 border-gold-soft/50 bg-surface p-6 sm:p-8"
+          className="rounded-xl border-2 border-gold-soft/50 bg-surface p-6 sm:p-8 lg:col-start-2 lg:row-start-1"
         >
           <h3 id="cnc-quote-title" className="flex items-center gap-2 text-xl font-bold">
             <FileTextIcon aria-hidden className="size-5 text-gold" />

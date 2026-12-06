@@ -32,12 +32,20 @@ export function useActiveSection(ids: readonly string[]): string | null {
   return active;
 }
 
+/**
+ * Native smooth scrolling eases in slowly and its duration grows with distance (measured in Chromium:
+ * ~1% of a 6800px jump after 100ms, ~1.4s in total), which reads as a delay. Beyond this many viewport
+ * heights we jump instantly; shorter hops stay smooth (~75% done after 200ms).
+ */
+const SMOOTH_MAX_VIEWPORTS = 1.5;
+
 /** Scroll to an in-page section, honouring prefers-reduced-motion, and record it in the URL without a second jump. */
 export function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  target.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "start" });
+  const far = Math.abs(target.getBoundingClientRect().top) > window.innerHeight * SMOOTH_MAX_VIEWPORTS;
+  target.scrollIntoView({ behavior: reduce || far ? "instant" : "smooth", block: "start" });
   // pushState never scrolls (unlike assigning location.hash); Next.js supports native history calls.
   if (location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
   // Move the sequential focus start point to the section, like native anchor navigation does.

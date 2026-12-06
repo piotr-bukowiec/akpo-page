@@ -24,7 +24,6 @@ export function Process() {
             icon={icon}
             title={t(`steps.${key}.title`)}
             description={t(`steps.${key}.description`)}
-            last={i === steps.length - 1}
           />
         ))}
       </ol>

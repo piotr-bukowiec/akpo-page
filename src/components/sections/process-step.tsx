@@ -1,20 +1,11 @@
 import type { LucideIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-type ProcessStepProps = { number: number; icon: LucideIcon; title: string; description: string; last?: boolean };
+type ProcessStepProps = { number: number; icon: LucideIcon; title: string; description: string };
 
-export function ProcessStep({ number, icon: Icon, title, description, last }: ProcessStepProps) {
+export function ProcessStep({ number, icon: Icon, title, description }: ProcessStepProps) {
   return (
-    <li className="relative">
-      {/* Connector line between steps (desktop only) */}
-      <span
-        aria-hidden
-        className={cn(
-          "absolute top-7 left-16 hidden h-px w-[calc(100%-2.5rem)] bg-border lg:block",
-          last && "lg:hidden",
-        )}
-      />
-      <div className="relative flex items-center gap-4">
+    <li>
+      <div className="flex items-center gap-4">
         <span className="flex size-14 items-center justify-center rounded-full border bg-card text-primary shadow-sm">
           <Icon aria-hidden className="size-6" />
         </span>

@@ -28,6 +28,7 @@ export function Projects() {
       <Gallery
         slides={slides}
         labels={{
+          region: t("title"),
           previous: t("previous"),
           next: t("next"),
           close: tc("close"),

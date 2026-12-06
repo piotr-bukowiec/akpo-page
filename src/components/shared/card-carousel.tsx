@@ -141,7 +141,8 @@ function CarouselDots() {
   }, [api]);
 
   return (
-    <div className="mt-5 flex justify-center gap-1">
+    // One row; with many slides the dots shrink below 24px – the arrows offer the same navigation at full size.
+    <div className="mt-5 flex justify-center px-4">
       {snaps.map((_, i) => (
         <button
           key={i}
@@ -150,11 +151,11 @@ function CarouselDots() {
           aria-current={i === selected ? "true" : undefined}
           onClick={() => api?.scrollTo(i)}
           // 24px hit area around a small dot
-          className="group/dot grid size-6 place-items-center rounded-full"
+          className="group/dot grid h-6 w-7 min-w-3 shrink place-items-center rounded-full"
         >
           <span
             aria-hidden
-            className="h-2 w-2 rounded-full bg-foreground/25 transition-[width,background-color] duration-300 group-aria-[current]/dot:w-5 group-aria-[current]/dot:bg-primary motion-reduce:transition-none dark:group-aria-[current]/dot:bg-gold"
+            className="h-2 w-2 rounded-full bg-foreground/25 transition-[width,background-color] duration-300 group-aria-[current]/dot:w-4 group-aria-[current]/dot:bg-primary motion-reduce:transition-none dark:group-aria-[current]/dot:bg-gold"
           />
         </button>
       ))}
@@ -168,25 +169,61 @@ function TweenController() {
   return null;
 }
 
+/** Shared look of round overlay controls: carousel arrows and the lightbox close button. */
+// dark: overrides the outline button's translucent dark:bg-input/30, which left white icons unreadable on photos
+export const roundControlClass =
+  "size-9 rounded-full bg-background/90 shadow-md backdrop-blur hover:bg-background dark:bg-background/85 dark:hover:bg-background";
+
+/**
+ * Rounded clipping frame for slide content. While a slide is transformed (tween/drag), Safari
+ * composites it separately and can drop the border-radius clip of overflow:hidden, so corners flash
+ * square. isolation + its own compositing layer (translateZ) keeps the clip applied to the frame.
+ */
+export const slideFrameClass = "isolate overflow-hidden rounded-xl [transform:translateZ(0)]";
+
+const variants = {
+  /** Text cards (offer): content decides the height, all slides stretch to the tallest. */
+  cards: { slide: "basis-[72%] sm:basis-[60%]", frame: "h-full", arrows: "" },
+  /** Image slides (gallery): fixed 4:3 frame, caption below; arrows centred on the image, not the caption. */
+  media: {
+    slide: "basis-[80%] sm:basis-[68%] lg:basis-[56%]",
+    frame: "relative aspect-[4/3] bg-muted",
+    arrows: "bottom-9",
+  },
+} as const;
+
+/** Image `sizes` matching the media variant's slide width (page container max 80rem). */
+export const mediaSlideSizes = "(min-width: 1280px) 720px, (min-width: 1024px) 56vw, (min-width: 640px) 68vw, 80vw";
+
 type CardCarouselProps = {
-  /** One card per child; cards should fill their height (h-full) so all slides match. */
+  /** One slide per child. `cards`: the card should fill its height (h-full). `media`: fills the 4:3 frame. */
   children: ReactNode;
+  variant?: keyof typeof variants;
+  /** media only: caption per slide, rendered below the image (one line, truncated). */
+  captions?: ReactNode[];
   /** Accessible name of the carousel region. */
   label: string;
+  setApi?: (api: CarouselApi) => void;
   className?: string;
 };
 
 /**
- * Swipeable, looping card carousel with a coverflow effect (centred card at full size,
- * neighbours peeking in scaled down and dimmed), side arrows, dot indicators and arrow-key
- * navigation. Bleeds to the screen edges, so place it inside the page's padded container.
+ * Swipeable, looping carousel with a coverflow effect (centred slide at full size, neighbours peeking in
+ * scaled down and dimmed), side arrows, dot indicators and arrow-key navigation. Bleeds to the screen
+ * edges, so place it inside the page's padded container.
  */
-export function CardCarousel({ children, label, className }: CardCarouselProps) {
+export function CardCarousel({ children, variant = "cards", captions, label, setApi, className }: CardCarouselProps) {
   const t = useTranslations("common");
   const items = Children.toArray(children);
+  const v = variants[variant];
 
   return (
-    <Carousel opts={{ loop: true, align: "center" }} aria-label={label} className={cn("-mx-4 sm:-mx-6", className)}>
+    <Carousel
+      opts={{ loop: true, align: "center" }}
+      setApi={setApi}
+      aria-label={label}
+      className={cn("-mx-4 sm:-mx-6 lg:-mx-8", className)}
+    >
       <TweenController />
       <div className="relative">
         <CarouselContent className="-ml-3">
@@ -194,22 +231,20 @@ export function CardCarousel({ children, label, className }: CardCarouselProps) 
             <CarouselItem
               key={i}
               aria-label={t("slideLabel", { index: i + 1, total: items.length })}
-              className="basis-[72%] pl-3 sm:basis-[60%]"
+              className={cn("pl-3", v.slide)}
             >
-              <div className="h-full will-change-transform">{child}</div>
+              {/* Tween target (scale/opacity), see useTweenScale */}
+              <div className="h-full will-change-transform">
+                <div className={cn(slideFrameClass, v.frame)}>{child}</div>
+                {variant === "media" && captions?.[i] && (
+                  <div className="flex h-9 items-end justify-between gap-3 text-sm">{captions[i]}</div>
+                )}
+              </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious
-          aria-label={t("carouselPrevious")}
-          size="icon"
-          className="left-2 bg-background/90 shadow-md backdrop-blur"
-        />
-        <CarouselNext
-          aria-label={t("carouselNext")}
-          size="icon"
-          className="right-2 bg-background/90 shadow-md backdrop-blur"
-        />
+        <CarouselPrevious aria-label={t("carouselPrevious")} className={cn("left-2", roundControlClass, v.arrows)} />
+        <CarouselNext aria-label={t("carouselNext")} className={cn("right-2", roundControlClass, v.arrows)} />
       </div>
       <CarouselDots />
     </Carousel>

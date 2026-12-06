@@ -136,7 +136,16 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   const { carouselRef, orientation } = useCarousel();
 
   return (
-    <div ref={carouselRef} className="overflow-hidden" data-slot="carousel-content">
+    <div
+      ref={carouselRef}
+      // Required by Embla: leave horizontal moves to the carousel. With touch-action:auto the browser claims the
+      // swipe as a native pan, touchmove becomes non-cancelable and Embla aborts the drag.
+      className={cn(
+        "overflow-hidden",
+        orientation === "horizontal" ? "touch-pan-y touch-pinch-zoom" : "touch-pan-x touch-pinch-zoom",
+      )}
+      data-slot="carousel-content"
+    >
       <div className={cn("flex", orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col", className)} {...props} />
     </div>
   );

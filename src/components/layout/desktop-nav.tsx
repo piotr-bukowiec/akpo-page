@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { sections } from "@/config/site";
-import { useActiveSection } from "@/hooks/use-active-section";
+import { scrollToSection, useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 
 export function DesktopNav() {
@@ -14,9 +14,14 @@ export function DesktopNav() {
       <ul className="flex items-center gap-1">
         {sections.map((id) => (
           <li key={id}>
-            {/* Plain anchor: native fragment navigation + CSS smooth scroll/scroll-padding, one jump, hash updated */}
+            {/* Plain anchor (works without JS); with JS the scroll starts directly in the click handler */}
             <a
               href={`#${id}`}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // new tab/window
+                event.preventDefault();
+                scrollToSection(id);
+              }}
               aria-current={active === id ? "location" : undefined}
               className={cn(
                 "rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
