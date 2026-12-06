@@ -16,7 +16,6 @@ export async function Footer() {
     [t("footer.nip"), registry.nip],
     [t("footer.regon"), registry.regon],
     [t("footer.krs"), registry.krs],
-    ...(registry.shareCapital ? [[t("footer.shareCapital"), registry.shareCapital]] : []),
   ];
 
   return (

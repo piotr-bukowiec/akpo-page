@@ -354,7 +354,6 @@
     "nip": "NIP (tax ID)",
     "regon": "REGON",
     "krs": "KRS",
-    "shareCapital": "Share capital",
     "copyright": "© {year} {name}. All rights reserved."
   },
   "notFound": {

@@ -40,7 +40,7 @@ export const company = {
   brandName: "AKPO",
   /** Full registered name, shown in the footer together with the legal form. */
   legalName: "AKPO Konstrukcje Aluminiowe",
-  legalForm: "[Legal form – Sp. z o.o. / Sp. z o.o. Sp.k.]",
+  legalForm: "Sp. z o.o.",
   foundedYear: 2004,
 
   address: {
@@ -57,9 +57,7 @@ export const company = {
   registry: {
     nip: "7372002364",
     regon: "492954764",
-    krs: "[KRS – to fill]",
-    /** Optional – remove or set to undefined to hide. */
-    shareCapital: "[Share capital – to fill]" as string | undefined,
+    krs: "0000893442",
   },
 
   /** Main contact used in the hero, metadata and structured data. */

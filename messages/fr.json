@@ -354,7 +354,6 @@
     "nip": "NIP (n° fiscal)",
     "regon": "REGON",
     "krs": "KRS",
-    "shareCapital": "Capital social",
     "copyright": "© {year} {name}. Tous droits réservés."
   },
   "notFound": {
