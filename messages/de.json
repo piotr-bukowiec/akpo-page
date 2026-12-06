@@ -18,7 +18,11 @@
     "ext": "Durchwahl {ext}",
     "opensInNewTab": "öffnet in einem neuen Tab",
     "logoAlt": "AKPO Konstrukcje Aluminiowe",
-    "homeLink": "AKPO – zum Seitenanfang"
+    "homeLink": "AKPO – zum Seitenanfang",
+    "carouselPrevious": "Vorherige Folie",
+    "carouselNext": "Nächste Folie",
+    "slideLabel": "{index} von {total}",
+    "goToSlide": "Zu Folie {index}"
   },
   "languages": {
     "pl": "Polski",
@@ -148,7 +152,8 @@
           "panels": "Türfüllungen"
         }
       }
-    }
+    },
+    "carouselLabel": "Unsere Leistungen"
   },
   "cnc": {
     "eyebrow": "CNC-Bearbeitung",

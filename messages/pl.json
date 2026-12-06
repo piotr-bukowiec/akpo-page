@@ -18,7 +18,11 @@
     "ext": "wew. {ext}",
     "opensInNewTab": "otwiera się w nowej karcie",
     "logoAlt": "AKPO Konstrukcje Aluminiowe",
-    "homeLink": "AKPO – początek strony"
+    "homeLink": "AKPO – początek strony",
+    "carouselPrevious": "Poprzedni slajd",
+    "carouselNext": "Następny slajd",
+    "slideLabel": "{index} z {total}",
+    "goToSlide": "Przejdź do slajdu {index}"
   },
   "languages": {
     "pl": "Polski",
@@ -148,7 +152,8 @@
           "panels": "Panele drzwiowe"
         }
       }
-    }
+    },
+    "carouselLabel": "Zakres usług"
   },
   "cnc": {
     "eyebrow": "Obróbka CNC",

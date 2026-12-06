@@ -95,10 +95,17 @@
   * {
     @apply border-border outline-ring/50;
   }
+  :root {
+    /* Single source for the sticky navbar height (navbar.tsx + scroll offset) */
+    --navbar-height: 4rem;
+  }
   html {
-    @apply scroll-smooth font-sans;
-    /* Keep anchor targets clear of the sticky navbar */
-    scroll-padding-top: 5rem;
+    @apply font-sans;
+    scroll-behavior: smooth;
+    /* Anchor targets (and scrollIntoView) land just below the sticky navbar */
+    scroll-padding-top: var(--navbar-height);
+    /* Reserve the scrollbar's space so the scroll lock of Sheet/Dialog/menus doesn't shift the layout */
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -107,6 +114,11 @@
   h2,
   h3 {
     @apply font-heading tracking-tight text-balance;
+    /* Long compounds (e.g. DE "Aluminiumbearbeitung") would overflow narrow screens:
+       hyphenate long words only (uses <html lang>), hard-break as a last resort */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
