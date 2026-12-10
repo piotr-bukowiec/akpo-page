@@ -12,7 +12,7 @@ Single-page business-card site in four languages (pl, fr, en, de).
 
 ```bash
 bun install
-cp .env.example .env   # optional – the defaults work for local development
+cp .env.example .env   # set NEXT_PUBLIC_STORAGE_URL; the other defaults work for local development
 bun run dev            # http://localhost:3000 → redirects to /pl (or your browser language)
 ```
 
@@ -20,11 +20,12 @@ bun run dev            # http://localhost:3000 → redirects to /pl (or your bro
 
 No public domain or URL is hard-coded; everything deployment-specific comes from env variables. All of them are documented in [`.env.example`](.env.example). `.env` is ignored by git and Docker.
 
-| Variable            | Default                 | Read at        | Purpose                                                                                                                                     |
-| ------------------- | ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL`          | `http://localhost:3000` | **build**      | Public origin for canonical URLs, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Pages are prerendered, so rebuild after changing it. |
-| `DOMAIN_LOCALE_MAP` | empty (disabled)        | runtime        | Domain → locale mapping, e.g. `example.pl=pl,example.fr=fr`. Restart to apply.                                                              |
-| `PORT`              | `3000`                  | docker compose | Host port; always bound to `127.0.0.1`.                                                                                                     |
+| Variable                  | Default                 | Read at        | Purpose                                                                                                                                                                                                                                         |
+| ------------------------- | ----------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                | `http://localhost:3000` | **build**      | Public origin for canonical URLs, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Pages are prerendered, so rebuild after changing it.                                                                                                     |
+| `DOMAIN_LOCALE_MAP`       | empty (disabled)        | runtime        | Domain → locale mapping, e.g. `example.pl=pl,example.fr=fr`. Restart to apply.                                                                                                                                                                  |
+| `PORT`                    | `3000`                  | docker compose | Host port; always bound to `127.0.0.1`.                                                                                                                                                                                                         |
+| `NEXT_PUBLIC_STORAGE_URL` | – (**required**)        | **build**      | Public base URL of the Cloudflare R2 bucket with the catalogue PDFs, e.g. `https://your-r2-public-url.r2.dev`. Required for the catalogues section; without it the buttons are disabled. Inlined into the bundle, so rebuild after changing it. |
 
 Useful scripts:
 
@@ -34,7 +35,6 @@ Useful scripts:
 | `bun run lint` · `bun run typecheck` · `bun run format` | ESLint · TypeScript · Prettier                                              |
 | `bun run i18n:check`                                    | Verifies fr/en/de have exactly the same keys as pl                          |
 | `bun run images`                                        | Regenerates `src/assets/images/*` from the scraped legacy sites (see below) |
-| `bun run catalogs:placeholders`                         | Re-creates the placeholder PDFs in `public/catalogs/`                       |
 
 ## Docker
 
@@ -42,16 +42,20 @@ Useful scripts:
 docker compose up -d --build     # http://127.0.0.1:3000 (or ${PORT} from .env)
 ```
 
-Compose reads `.env`: `SITE_URL` is passed as a build arg, `DOMAIN_LOCALE_MAP` as a runtime variable. The port is published on **127.0.0.1 only**, so the site is not reachable from other machines.
+Compose reads `.env`: `SITE_URL` and `NEXT_PUBLIC_STORAGE_URL` are passed as build args, `DOMAIN_LOCALE_MAP` as a runtime variable. **`NEXT_PUBLIC_STORAGE_URL` is required** – compose refuses to start (`NEXT_PUBLIC_STORAGE_URL is required`) and the Docker build fails if it is missing, because the catalogue links are baked in at build time. The port is published on **127.0.0.1 only**, so the site is not reachable from other machines.
 
 Without compose:
 
 ```bash
-docker build -t akpo-page --build-arg SITE_URL=https://example.com .
+docker build -t akpo-page \
+  --build-arg SITE_URL=https://example.com \
+  --build-arg NEXT_PUBLIC_STORAGE_URL=https://your-r2-public-url.r2.dev .
 docker run -p 127.0.0.1:3000:3000 -e DOMAIN_LOCALE_MAP="example.pl=pl,example.fr=fr" akpo-page
 ```
 
 The image is a multi-stage build on `oven/bun` (deps → build → slim runtime that contains only the Next.js standalone output and runs as the non-root `bun` user).
+
+**Catalogue PDFs are not in the image** – they are served directly by Cloudflare R2 (see [Catalogues](#catalogues--srcdatacatalogsts--cloudflare-r2)).
 
 To go public later, put a reverse proxy (nginx, Traefik, Caddy …) on the same host in front of `127.0.0.1:3000` for TLS, set `SITE_URL` and `DOMAIN_LOCALE_MAP`, and rebuild. The proxy must forward the original `Host` (or `X-Forwarded-Host`) header – domain-based language detection uses it.
 
@@ -83,9 +87,15 @@ Each project: `{ id, images: [{ src, altKey }], titleKey, descriptionKey? }`, wh
 
 Titles are currently placeholders (“Realizacja 1…5”).
 
-### Catalogues – `src/data/catalogs.ts` + `public/catalogs/`
+### Catalogues – `src/data/catalogs.ts` + Cloudflare R2
 
-PDFs are served statically from `public/catalogs/`. The files there now are **small placeholder PDFs** – replace them with the real catalogues (keep the file names, or update `catalogs.ts`). File size is read at build time and shown automatically. Each catalogue can have a per-locale file (`files`) and a `fallback`.
+**Data:** `src/data/catalogs.ts` lists each catalogue: `id`, `filename` (object key in the bucket, the same file for every language), `languages` (shown as “Język: Polski, Français”), `thumbnail` (imported from `src/assets/images/catalogs/`) and the `titleKey`/`descriptionKey` in `messages/*.json → catalogs`.
+
+**Where the PDFs go:** the files are **not** in git, the build or the Docker image. Upload them to the public R2 bucket whose URL is `NEXT_PUBLIC_STORAGE_URL`; the links are `${NEXT_PUBLIC_STORAGE_URL}/katalog-drzwi-pl-fr.pdf` and `${NEXT_PUBLIC_STORAGE_URL}/oslony-przeciwsloneczne-pl-fr.pdf`. The object key must match `filename` exactly (lowercase ASCII, no spaces).
+
+**Behaviour:** the “Otwórz PDF” button is a plain link with `target="_blank"` (no `download` attribute), so the PDF opens in the browser's own viewer in a new tab. If `NEXT_PUBLIC_STORAGE_URL` was not set at build time, the button is rendered disabled with the tooltip “Plik chwilowo niedostępny” instead of a broken link. The app makes no request to check that the files exist.
+
+**Replacing a catalogue:** upload a new object under the same key – no rebuild needed (mind R2/CDN caching). Renaming or adding a catalogue means editing `src/data/catalogs.ts` and rebuilding.
 
 ### Partners – `src/data/partners.ts`
 
@@ -93,7 +103,7 @@ Name, website and logo. Logos are shown in grayscale and switch to colour on hov
 
 ### Images
 
-Content images live in `src/assets/images/` (webp) and are **imported** in code (`import hero from "@/assets/images/hero/hero.webp"`), then rendered with `next/image` (AVIF/WebP, responsive `sizes`). Static imports give hashed URLs cached for a year (`immutable`), intrinsic sizes and blur placeholders automatically, and a missing file fails the build instead of showing a broken image. Only files that must keep a fixed URL stay in `public/` (`images/og.jpg`, `flags/`, `catalogs/`).
+Content images live in `src/assets/images/` (webp) and are **imported** in code (`import hero from "@/assets/images/hero/hero.webp"`), then rendered with `next/image` (AVIF/WebP, responsive `sizes`). Static imports give hashed URLs cached for a year (`immutable`), intrinsic sizes and blur placeholders automatically, and a missing file fails the build instead of showing a broken image. Only files that must keep a fixed URL stay in `public/` (`images/og.jpg`, `flags/`). Catalogue PDFs live in Cloudflare R2, outside the project entirely (see above).
 
 - To **add a new image**: put it in `src/assets/images/…` (or add an entry to the `jobs` list in `scripts/prepare-images.ts` and run `bun run images`), then import it where it is used.
 - The script reads the scraped legacy sites (`site-pl/`, `site-fr/`). They are only needed to regenerate images and are excluded from the Docker build.
@@ -129,9 +139,8 @@ Content images live in `src/assets/images/` (webp) and are **imported** in code 
 messages/                 pl.json (source of truth), fr.json, en.json, de.json
 src/assets/images/        optimised webp content images (generated, statically imported)
 public/images/og.jpg      Open Graph image (fixed URL)
-public/catalogs/          downloadable PDFs
 public/flags/             flag SVGs (from flag-icons)
-scripts/                  image pipeline, placeholder PDFs, i18n key check
+scripts/                  image pipeline, i18n key check
 src/app/[locale]/         root layout, page, not-found
 src/app/sitemap.ts, robots.ts
 src/components/ui/        shadcn/ui primitives

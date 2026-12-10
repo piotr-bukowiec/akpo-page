@@ -1,5 +1,4 @@
-import { DownloadIcon, FileTextIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
 
 type CatalogCardProps = {
@@ -7,12 +6,8 @@ type CatalogCardProps = {
   description: string;
   cover: StaticImageData;
   coverAlt: string;
-  href: string;
-  /** e.g. "PDF · 1.2 MB" */
-  fileInfo: string;
-  languages: string;
-  downloadText: string;
-  downloadLabel: string;
+  /** File info, languages and the "Open PDF" button (see CatalogDownload). */
+  children: ReactNode;
 };
 
 export function CatalogCard(props: CatalogCardProps) {
@@ -35,17 +30,7 @@ export function CatalogCard(props: CatalogCardProps) {
       <div className="flex min-w-0 flex-1 flex-col sm:p-6">
         <h3 className="text-base font-bold sm:text-xl">{props.title}</h3>
         <p className="mt-2 hidden text-sm text-pretty text-muted-foreground sm:block">{props.description}</p>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground sm:mt-4 sm:gap-2 sm:text-sm">
-          <FileTextIcon aria-hidden className="size-3.5 shrink-0 text-gold sm:size-4" />
-          <span>{props.fileInfo}</span>
-        </p>
-        <p className="mt-0.5 text-xs text-muted-foreground sm:mt-1 sm:text-sm">{props.languages}</p>
-        <Button asChild className="mt-3 self-start sm:mt-6">
-          <a href={props.href} download aria-label={props.downloadLabel}>
-            <DownloadIcon aria-hidden />
-            {props.downloadText}
-          </a>
-        </Button>
+        {props.children}
       </div>
     </article>
   );

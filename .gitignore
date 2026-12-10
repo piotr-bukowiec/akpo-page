@@ -66,6 +66,3 @@ Thumbs.db
 # Scraped legacy sites (raw source, not part of the project)
 site-pl/
 site-fr/
-
-static/catalogs/*
-!static/catalogs/.gitkeep

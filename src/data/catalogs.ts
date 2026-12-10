@@ -1,51 +1,54 @@
-import type { Locale } from "@/i18n/routing";
 import type { Messages } from "next-intl";
 import type { StaticImageData } from "next/image";
-import doorsFrCover from "@/assets/images/catalogs/doors-fr.webp";
 import doorsPlCover from "@/assets/images/catalogs/doors-pl.webp";
 import shadingCover from "@/assets/images/catalogs/shading.webp";
+import type { Locale } from "@/i18n/routing";
 
 /**
- * Downloadable catalogues. Files live in public/catalogs/ and are served
- * statically. Labels are in messages under catalogs.items.<id>.
- *
- * `files` maps a locale to the file offered on that locale; `fallback` is used
- * for locales without their own version. `languages` lists the languages of
- * each file (shown next to the download button).
+ * PDF catalogues. The files are hosted on external object storage (Cloudflare R2) under
+ * NEXT_PUBLIC_STORAGE_URL and linked directly – the app never serves them itself.
+ * Labels are in messages under catalogs.items.<id>.
  */
-export type CatalogFile = {
-  href: `/catalogs/${string}.pdf`;
-  languages: Locale[];
-  cover: StaticImageData;
-};
+type CatalogId = keyof Messages["catalogs"]["items"];
 
 export type Catalog = {
-  id: keyof Messages["catalogs"]["items"];
-  files: Partial<Record<Locale, CatalogFile>>;
-  fallback: CatalogFile;
-};
-
-const doorsPl: CatalogFile = {
-  href: "/catalogs/katalog-drzwi-pl.pdf",
-  languages: ["pl"],
-  cover: doorsPlCover,
-};
-const doorsFr: CatalogFile = {
-  href: "/catalogs/catalogue-portes-fr.pdf",
-  languages: ["fr"],
-  cover: doorsFrCover,
-};
-const shading: CatalogFile = {
-  href: "/catalogs/katalog-oslony-przeciwsloneczne-pl-fr.pdf",
-  languages: ["pl", "fr"],
-  cover: shadingCover,
+  id: CatalogId;
+  /** Object key in the storage bucket, the same file for every locale. */
+  filename: string;
+  /** Languages contained in the file, shown next to the button. */
+  languages: Locale[];
+  thumbnail: StaticImageData;
+  /** Keys in the `catalogs` messages namespace. */
+  titleKey: `items.${CatalogId}.title`;
+  descriptionKey: `items.${CatalogId}.description`;
 };
 
 export const catalogs: Catalog[] = [
-  { id: "doors", files: { pl: doorsPl, fr: doorsFr }, fallback: doorsPl },
-  { id: "shading", files: {}, fallback: shading },
+  {
+    id: "doors",
+    filename: "katalog-drzwi-pl-fr.pdf",
+    languages: ["pl", "fr"],
+    thumbnail: doorsPlCover,
+    titleKey: "items.doors.title",
+    descriptionKey: "items.doors.description",
+  },
+  {
+    id: "shading",
+    filename: "oslony-przeciwsloneczne-pl-fr.pdf",
+    languages: ["pl", "fr"],
+    thumbnail: shadingCover,
+    titleKey: "items.shading.title",
+    descriptionKey: "items.shading.description",
+  },
 ];
 
-export function catalogFileFor(catalog: Catalog, locale: Locale): CatalogFile {
-  return catalog.files[locale] ?? catalog.fallback;
+/**
+ * Public base URL of the storage bucket, without a trailing slash, or undefined when not configured.
+ * NEXT_PUBLIC_* is inlined at build time, so it must be set when running `bun run build`.
+ */
+const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL?.trim().replace(/\/$/, "") || undefined;
+
+/** Absolute URL of the catalogue PDF, or null when NEXT_PUBLIC_STORAGE_URL is missing. */
+export function catalogUrl(catalog: Catalog): string | null {
+  return storageUrl ? `${storageUrl}/${catalog.filename}` : null;
 }

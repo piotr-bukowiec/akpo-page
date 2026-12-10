@@ -282,10 +282,11 @@
   "catalogs": {
     "eyebrow": "Do pobrania",
     "title": "Katalogi",
-    "description": "Pobierz katalogi produktów w formacie PDF.",
-    "download": "Pobierz",
-    "downloadLabel": "Pobierz {title} ({type}, {size})",
+    "description": "Przeglądaj katalogi produktów w formacie PDF.",
+    "open": "Otwórz PDF",
+    "openLabel": "Otwórz {title} (PDF, nowa karta)",
     "fileLanguage": "Język: {languages}",
+    "unavailable": "Plik chwilowo niedostępny",
     "coverAlt": "Okładka: {title}",
     "items": {
       "doors": {

@@ -5,6 +5,8 @@ services:
       context: .
       args:
         SITE_URL: ${SITE_URL:-http://localhost:3000}
+        # Required – public R2 URL of the catalogue PDFs, baked into the build.
+        NEXT_PUBLIC_STORAGE_URL: ${NEXT_PUBLIC_STORAGE_URL:?NEXT_PUBLIC_STORAGE_URL is required (see .env.example)}
     image: akpo-page:latest
     container_name: akpo-page
     restart: unless-stopped
@@ -13,6 +15,9 @@ services:
     ports:
       # Bound to localhost only – not reachable from other machines.
       - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      # Next.js image optimization cache, survives rebuilds/restarts.
+      - image-cache:/app/.next/cache
     healthcheck:
       test:
         [
@@ -25,3 +30,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+
+volumes:
+  image-cache:

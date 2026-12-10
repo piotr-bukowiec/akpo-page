@@ -282,10 +282,11 @@
   "catalogs": {
     "eyebrow": "Téléchargements",
     "title": "Catalogues",
-    "description": "Téléchargez nos catalogues produits au format PDF.",
-    "download": "Télécharger",
-    "downloadLabel": "Télécharger {title} ({type}, {size})",
+    "description": "Consultez nos catalogues produits au format PDF.",
+    "open": "Ouvrir le PDF",
+    "openLabel": "Ouvrir {title} (PDF, nouvel onglet)",
     "fileLanguage": "Langue : {languages}",
+    "unavailable": "Fichier temporairement indisponible",
     "coverAlt": "Couverture : {title}",
     "items": {
       "doors": {

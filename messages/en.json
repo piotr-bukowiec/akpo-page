@@ -282,10 +282,11 @@
   "catalogs": {
     "eyebrow": "Downloads",
     "title": "Catalogues",
-    "description": "Download our product catalogues as PDF files.",
-    "download": "Download",
-    "downloadLabel": "Download {title} ({type}, {size})",
+    "description": "Browse our product catalogues as PDF files.",
+    "open": "Open PDF",
+    "openLabel": "Open {title} (PDF, new tab)",
     "fileLanguage": "Language: {languages}",
+    "unavailable": "File temporarily unavailable",
     "coverAlt": "Cover: {title}",
     "items": {
       "doors": {

@@ -11,8 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "i18n:check": "bun scripts/check-messages.ts",
-    "images": "bun scripts/prepare-images.ts",
-    "catalogs:placeholders": "bun scripts/make-placeholder-pdfs.ts"
+    "images": "bun scripts/prepare-images.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
