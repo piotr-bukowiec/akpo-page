@@ -1,0 +1,3 @@
+akpo.info.pl, www.akpo.info.pl {
+    reverse_proxy web:3000
+}
