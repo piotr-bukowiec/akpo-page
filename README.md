@@ -2,7 +2,9 @@
 
 Single-page business-card site in four languages (pl, fr, en, de).
 
-**Stack:** Next.js 16 (App Router, Cache Components, standalone output) · TypeScript (strict) · bun · Tailwind CSS 4 · shadcn/ui (Radix) · next-intl · next-themes · Embla · yet-another-react-lightbox · motion · usehooks-ts · libphonenumber-js · lucide-react · react-icons · flag-icons · sharp.
+**Live:** [akpo.info.pl](https://akpo.info.pl)
+
+**Stack:** Next.js 16 (App Router, Cache Components, standalone output) · TypeScript (strict) · bun · Tailwind CSS 4 · shadcn/ui (Radix) · next-intl · next-themes · Embla · yet-another-react-lightbox · motion · usehooks-ts · libphonenumber-js · lucide-react · react-icons · flag-icons · next-image-export-optimizer · sharp.
 
 > ⚠️ **Translations need native review.** `messages/pl.json` is the source of truth. The **fr, en and de** texts are initial translations prepared from Polish and **must be reviewed by native speakers** before going live. Taglines are intentionally different per language (`hero.eyebrow`, `hero.title`).
 
@@ -103,7 +105,7 @@ Name, website and logo. Logos are shown in grayscale and switch to colour on hov
 
 ### Images
 
-Content images live in `src/assets/images/` (webp) and are **imported** in code (`import hero from "@/assets/images/hero/hero.webp"`), then rendered with `next/image` (AVIF/WebP, responsive `sizes`). Static imports give hashed URLs cached for a year (`immutable`), intrinsic sizes and blur placeholders automatically, and a missing file fails the build instead of showing a broken image. Only files that must keep a fixed URL stay in `public/` (`images/og.jpg`, `flags/`). Catalogue PDFs live in Cloudflare R2, outside the project entirely (see above).
+Content images live in `src/assets/images/` (webp) and are **imported** in code (`import hero from "@/assets/images/hero/hero.webp"`), then rendered with `ExportedImage` from [next-image-export-optimizer](https://github.com/Niels-IO/next-image-export-optimizer), a drop-in for `next/image`. Optimisation happens **at build time**: `bun run build` runs `next build && next-image-export-optimizer`, which pre-generates every responsive width (`deviceSizes` / `imageSizes` in `next.config.ts`) as WebP plus a blur placeholder into `public/nextImageExportOptimizer/`. The `/_next/image` runtime endpoint is never used (custom loader), so the server spends **no CPU on image transcoding**. Variant filenames carry the content hash and are served with `Cache-Control: public, max-age=31536000, immutable`, so the edge and browsers cache them for a year. Static imports also give intrinsic sizes, and a missing file fails the build instead of showing a broken image. Only files that must keep a fixed URL stay in `public/` (`images/og.jpg`, `flags/`). Catalogue PDFs live in Cloudflare R2, outside the project entirely (see above).
 
 - To **add a new image**: put it in `src/assets/images/…` (or add an entry to the `jobs` list in `scripts/prepare-images.ts` and run `bun run images`), then import it where it is used.
 - The script reads the scraped legacy sites (`site-pl/`, `site-fr/`). They are only needed to regenerate images and are excluded from the Docker build.
@@ -130,6 +132,15 @@ Content images live in `src/assets/images/` (webp) and are **imported** in code 
   A URL with a prefix (`example.fr/en`) is always served as requested.
 
 - SEO: per-locale title/description/Open Graph, `hreflang` alternates for all locales plus `x-default`, `sitemap.xml`, `robots.txt` and schema.org `LocalBusiness` data. All absolute URLs use `SITE_URL`.
+
+---
+
+## Engineering Highlights & Solved Challenges
+
+1. **Heavy PDF catalogues (140 MB → 9 MB) & byte-range streaming.** The legacy product catalogues were 100–140 MB per file. A Python script downsamples them (~150 DPI) and linearizes them (_Fast Web View_). They are then served from **Cloudflare R2** behind the Cloudflare CDN, so the browser's PDF viewer streams pages on demand with HTTP `Range` requests. A catalogue can be swapped by uploading a new object, with no container rebuild.
+2. **Zero-runtime image pipeline.** Image handling moved from runtime `/_next/image` transcoding to build-time static optimisation (`next-image-export-optimizer`). Only the LCP hero image is prioritised (`preload` + `fetchPriority="high"`). This removed the VPS CPU spikes and the cancelled parallel image requests that used to happen while the gallery hydrated.
+3. **Rootless container hosting & dual-stack connectivity.** The site runs on a VPS under **rootless Podman** (no root daemon). `systemd` user lingering (`loginctl enable-linger`) keeps the containers running across SSH disconnects and reboots. A Caddy reverse proxy terminates TLS in front of the app container, whose own port is bound to `127.0.0.1` only. Cloudflare's proxy provides dual-stack IPv4/IPv6 reachability and edge caching. Every push to `main` redeploys through a GitHub Actions workflow.
+4. **Guardrailed AI-assisted workflow.** The project was built with AI agents working in isolated workspaces under strict compile-time contracts: TypeScript `strict` mode, translation keys typed from `pl.json` plus an automated parity check (`bun run i18n:check` across `pl/fr/en/de`), and phone numbers stored in E.164 and parsed with `libphonenumber-js`.
 
 ---
 
