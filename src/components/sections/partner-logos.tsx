@@ -28,10 +28,10 @@ export function PartnerLogos() {
                 alt={t("partnerLogoAlt", { name })}
                 sizes="160px"
                 placeholder="empty"
-                className="max-h-10 w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 dark:opacity-80 dark:invert dark:group-hover:invert-0 dark:group-focus-visible:invert-0"
+                className="h-9 w-auto max-w-35 object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 dark:opacity-80 dark:invert dark:group-hover:invert-0 dark:group-focus-visible:invert-0"
               />
             ) : (
-              <span className="font-heading text-2xl font-bold tracking-tight text-muted-foreground transition-colors group-hover:text-[#002e6d] group-focus-visible:text-[#002e6d]">
+              <span className="font-heading text-lg font-bold tracking-tight text-muted-foreground transition-colors group-hover:text-[#002e6d] group-focus-visible:text-[#002e6d]">
                 {name}
               </span>
             )}
