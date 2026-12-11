@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 
 type CatalogCardProps = {
   title: string;
@@ -18,7 +19,7 @@ export function CatalogCard(props: CatalogCardProps) {
     <article className="flex h-full items-start gap-4 overflow-hidden rounded-xl border bg-card p-3 sm:items-center sm:gap-0 sm:p-0">
       {/* Keep the cover's own landscape ratio so its printed title is never cropped */}
       <div className="relative aspect-[1.41] w-28 shrink-0 overflow-hidden rounded-md shadow-sm sm:m-5 sm:mr-0 sm:w-56 sm:rounded-lg sm:shadow-md xl:w-64">
-        <Image
+        <ExportedImage
           src={props.cover}
           alt={props.coverAlt}
           fill

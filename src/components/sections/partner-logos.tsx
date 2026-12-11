@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import { partners } from "@/data/partners";
 
 /**
@@ -23,10 +23,11 @@ export function PartnerLogos() {
             className="group flex h-20 items-center justify-center rounded-xl border bg-card px-5 transition-colors duration-300 hover:border-primary/40 focus-visible:border-primary/40 dark:hover:bg-white dark:focus-visible:bg-white"
           >
             {logo ? (
-              <Image
+              <ExportedImage
                 src={logo}
                 alt={t("partnerLogoAlt", { name })}
                 sizes="160px"
+                placeholder="empty"
                 className="max-h-10 w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 dark:opacity-80 dark:invert dark:group-hover:invert-0 dark:group-focus-visible:invert-0"
               />
             ) : (

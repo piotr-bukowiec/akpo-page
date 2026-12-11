@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && next-image-export-optimizer",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -43,6 +43,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.1.9",
+    "next-image-export-optimizer": "^1.21.2",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",

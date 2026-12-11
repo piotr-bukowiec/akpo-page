@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import logo from "@/assets/images/brand/logo.webp";
 
 /**
@@ -11,10 +11,11 @@ import logo from "@/assets/images/brand/logo.webp";
 export function Logo({ className, eager }: { className?: string; eager?: boolean }) {
   const t = useTranslations("common");
   return (
-    <Image
+    <ExportedImage
       src={logo}
       alt={t("logoAlt")}
       sizes="160px"
+      placeholder="empty"
       loading={eager ? "eager" : undefined}
       className={cn("h-9 w-auto dark:brightness-0 dark:invert", className)}
     />

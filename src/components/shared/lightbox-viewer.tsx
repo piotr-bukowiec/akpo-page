@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useResizeObserver } from "usehooks-ts";
 import YarlLightbox, {
@@ -59,7 +59,7 @@ function useImageBox() {
   return geometry(useController().containerRect);
 }
 
-/** next/image slide (YARL's Next.js integration pattern). YARL renders only the current slide ± `preload`. */
+/** ExportedImage slide (YARL's Next.js integration pattern). YARL renders only the current slide ± `preload`. */
 function LightboxImage({ slide, rect }: RenderSlideProps) {
   const box = geometry(rect);
   return (
@@ -67,11 +67,10 @@ function LightboxImage({ slide, rect }: RenderSlideProps) {
       className="absolute overflow-hidden rounded-lg bg-muted"
       style={{ top: box.top, left: box.left, width: box.width, height: box.height }}
     >
-      <Image
-        src={slide.src}
+      <ExportedImage
+        // Static-image object (not the bare URL): the optimizer caps the srcset at the original width
+        src={{ src: slide.src, width: slide.width ?? 0, height: slide.height ?? 0 }}
         alt={slide.alt ?? ""}
-        width={slide.width}
-        height={slide.height}
         placeholder={slide.blurDataURL ? "blur" : "empty"}
         blurDataURL={slide.blurDataURL}
         loading="eager"

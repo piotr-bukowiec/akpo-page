@@ -1,7 +1,7 @@
 import { ArrowRightIcon, AwardIcon, CogIcon, FactoryIcon, PencilRulerIcon, TruckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import heroImage from "@/assets/images/hero/hero.webp";
 
 const highlights = [
@@ -22,7 +22,7 @@ export function Hero() {
       // Always on a dark photo: the hero uses the dark theme's tokens in both themes (gold accent, light text)
       className="dark relative isolate overflow-hidden bg-background text-foreground"
     >
-      <Image
+      <ExportedImage
         src={heroImage}
         alt={t("imageAlt")}
         fill

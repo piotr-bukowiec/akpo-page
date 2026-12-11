@@ -1,6 +1,6 @@
 import { CylinderIcon, FileTextIcon, LayersIcon, MailIcon, PaintRollerIcon, ZapIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import cnc1 from "@/assets/images/cnc/cnc-1.webp";
 import cnc2 from "@/assets/images/cnc/cnc-2.webp";
 import cnc3 from "@/assets/images/cnc/cnc-3.webp";
@@ -123,7 +123,7 @@ export function Cnc() {
                 label={tl("enlarge", { alt: slide.alt })}
                 className="aspect-[1200/628] w-full overflow-hidden rounded-lg"
               >
-                <Image
+                <ExportedImage
                   src={slide.image}
                   alt={slide.alt}
                   fill

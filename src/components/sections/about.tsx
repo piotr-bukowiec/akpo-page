@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import aboutImage from "@/assets/images/projects/12b.webp";
 import { LightboxGroup, LightboxTrigger } from "@/components/shared/lightbox";
 import { Section } from "@/components/shared/section";
@@ -34,7 +34,7 @@ export function About() {
               label={tl("enlarge", { alt: t("imageAlt") })}
               className="w-full overflow-hidden rounded-2xl shadow-xl"
             >
-              <Image
+              <ExportedImage
                 src={aboutImage}
                 placeholder="blur"
                 alt={t("imageAlt")}
